@@ -9,7 +9,9 @@
     {
       launchd.daemons.lid-awake-on-ac.serviceConfig = {
         ProgramArguments = [
-          "${pkgs.writeShellScript "lid-awake-on-ac" (builtins.readFile ./_lid-awake-on-ac/lid-awake-on-ac.sh)}"
+          "${pkgs.writeShellScript "lid-awake-on-ac" (
+            builtins.readFile ./_lid-awake-on-ac/lid-awake-on-ac.sh
+          )}"
         ];
         StartInterval = 10;
         RunAtLoad = true;
