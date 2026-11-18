@@ -107,7 +107,12 @@
                 "~/.local/share/direnv"
               ];
             };
-            network.allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
+            network = {
+              allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
+              # allow all hosts; list hosts to block in deniedDomains
+              allowedDomains = [ "*" ];
+              deniedDomains = [ ];
+            };
           };
 
           # written by the desktop app before this file was managed; kept so
@@ -133,6 +138,11 @@
           permissions = {
             defaultMode = "plan";
             disableBypassPermissionsMode = "disable";
+            # bare domain:* needs Claude Code 2.1.186 or later
+            allow = [
+              "WebFetch(domain:*)"
+              "WebSearch"
+            ];
             ask = [
               "Bash(git reset --hard *)"
               "Bash(git clean *)"
