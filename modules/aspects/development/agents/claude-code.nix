@@ -31,12 +31,16 @@
         sed -i '/^### Switching Between jj and git/,/^### Pushing Changes/{/^### Pushing Changes/!d}' $out/SKILL.md
         ! grep -q 'git checkout' $out/SKILL.md
       '';
+
+      # LLM council (Karpathy method); the repo has no license, personal use only
+      llmCouncil = pkgs.fetchFromGitHub {
+        owner = "aiwithremy";
+        repo = "claude-skills-llm-council";
+        rev = "55ee36e89e0f3f780099ac50332fbb3ec8d14738";
+        hash = "sha256-EV4hraelqsgpBmmP8v7lvaDHmLAkCwXicXphkple+6s=";
+      };
     in
     {
-      # opt-in flag for the i-have-adhd plugin's SessionStart hook, which then
-      # injects its rules into every session (hooks/always-on.mjs)
-      home.file.".claude/.i-have-adhd-always".text = "";
-
       programs.claude-code = {
         enable = true;
 
@@ -48,6 +52,7 @@
         outputStyles.absolute = ./_claude-code/output-styles/absolute.md;
 
         skills.jujutsu = jujutsuSkill;
+        skills.llm-council = llmCouncil;
 
         settings = {
           # matches the style's `name`, case-sensitive
@@ -181,29 +186,23 @@
               source = "github";
               repo = "trailofbits/skills";
             };
-            i-have-adhd.source = {
-              source = "github";
-              repo = "ayghri/i-have-adhd";
-            };
-            caveman.source = {
-              source = "github";
-              repo = "JuliusBrussee/caveman";
-            };
           };
 
           enabledPlugins = {
-            # Core
-            "superpowers@claude-plugins-official" = true;
+            # Core: grilling, GLOSSARY.md, ADRs and deep-module design
+            "mattpocock-skills@claude-plugins-official" = true;
             "remember@claude-plugins-official" = true;
             "security-guidance@claude-plugins-official" = true;
             "ponytail@ponytail" = true;
-            "i-have-adhd@i-have-adhd" = true;
-            "caveman@caveman" = true;
 
-            # Review: test-gap and silent-failure reviewers the built-in
-            # /code-review lacks, and CLAUDE.md upkeep
-            "pr-review-toolkit@claude-plugins-official" = true;
-            "claude-md-management@claude-plugins-official" = true;
+            # replaced by mattpocock-skills; forced its process on every task
+            "superpowers@claude-plugins-official" = false;
+            # absolute.md now holds the voice and reply-shape rules
+            "caveman@caveman" = false;
+            "i-have-adhd@i-have-adhd" = false;
+            # built-in /code-review covers review; CLAUDE.md is kept by hand
+            "pr-review-toolkit@claude-plugins-official" = false;
+            "claude-md-management@claude-plugins-official" = false;
 
             # LSP: devenv-lsp.nix starts the servers from each project's devenv
             # and turns off the official plugins it replaces; no Lua projects
@@ -223,7 +222,7 @@
             "chrome-devtools-mcp@claude-plugins-official" = true;
 
             # synced from the claude.ai account: its skills compete with
-            # superpowers and /code-review, its MCP servers are unauthenticated
+            # mattpocock-skills and /code-review, its MCP servers are unauthenticated
             "engineering@synced" = false;
 
             # Output styles: both injected overlapping instructions into
