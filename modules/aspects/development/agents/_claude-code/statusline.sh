@@ -97,19 +97,19 @@ fi
 # Context usage with progress bar
 if [ -n "$used_pct" ]; then
   used_int=$(printf '%.0f' "$used_pct")
-  # Pick colors based on usage
-  if [ "$used_int" -ge 80 ]; then
+  # Calculate used tokens (input + cache)
+  used_tokens=$(( input_tokens + cache_create + cache_read ))
+  # Pick colors by absolute tokens, so the warning is the same for every window size
+  if [ "$used_tokens" -ge 200000 ]; then
     fg_filled='\033[30m'; bg_filled='\033[41m'    # black on red bg
     fg_empty='\033[31m'; bg_empty='\033[100m'     # red on dark gray
-  elif [ "$used_int" -ge 50 ]; then
+  elif [ "$used_tokens" -ge 150000 ]; then
     fg_filled='\033[30m'; bg_filled='\033[43m'    # black on yellow bg
     fg_empty='\033[33m'; bg_empty='\033[100m'     # yellow on dark gray
   else
     fg_filled='\033[30m'; bg_filled='\033[42m'    # black on green bg
     fg_empty='\033[32m'; bg_empty='\033[100m'     # green on dark gray
   fi
-  # Calculate used tokens (input + cache)
-  used_tokens=$(( input_tokens + cache_create + cache_read ))
   # Format token count with best unit (k or m)
   if [ "$used_tokens" -ge 1000000 ] 2>/dev/null; then
     used_str="$(awk "BEGIN{printf \"%.1fm\", $used_tokens/1000000}")"

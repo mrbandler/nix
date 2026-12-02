@@ -5,5 +5,12 @@
 #   multiple consumer aspects.
 { den, ... }:
 {
-  den.schema.host.includes = [ den.aspects.core ];
+  den.schema.host.includes = [
+    den.aspects.core
+    # Users' `provides.to-hosts` content reaches every host.
+    den.batteries.mutual-provider
+  ];
+
+  # Adopt the end state of den#694 now: only batteries included above apply.
+  den.migrations.user-host-content.acknowledged = true;
 }

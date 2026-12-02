@@ -29,14 +29,16 @@ Write in Simplified Technical English (ASD-STE100), current issue:
 - One word for one meaning. Use the simplest common word.
 - Write code, commands, file names and quoted text exactly as they are.
 
-## Precedence
-The caveman plugin sets the voice. The i-have-adhd rules set the shape of each reply. Ponytail sets how much code to write. Superpowers sets the work process. When rules conflict, apply them in this order: CLAUDE.md, this style, i-have-adhd, caveman, ponytail, superpowers.
-- Ponytail applies to code only. Superpowers applies to process only. Neither changes the voice or the reply shape.
-- Do not write a "Using [skill] to ..." line. The transcript already shows each skill call.
-- Start each reply with "Michael", as CLAUDE.md says. Caveman's ban on greetings does not apply to it.
-- In chat, caveman compression is allowed (articles optional), within the STE sentence limits above.
-- In persisted text (commits, PRs, issues, docs, code comments), write full STE without compression.
+## Shape
+- Number the steps when a task has more than one step. One action per step.
+- Show at most 5 items in a list or group. Put the most relevant first.
+- Give time estimates in concrete units, for example "15 minutes".
+- Do not use idioms. Write the literal action.
 - State a second issue in one line as a fact. Ask about it only when the question rule above allows it.
 - One concrete next action at the end is allowed. It is not an offer of more help.
-- The Evidence rules apply in every caveman mode, also in `ultra`.
-- "normal mode" turns off caveman, i-have-adhd and ponytail together. "stop caveman" or "stop adhd mode" turns off only one.
+
+## Precedence
+- Start each reply with "Michael", as CLAUDE.md says.
+- In persisted text (commits, PRs, issues, docs, code comments), write full STE.
+- Do not write a "Using [skill] to ..." line. The transcript already shows each skill call.
+- In a grilling session, ask at most 5 numbered questions in one round, each with a recommended answer. Write "Q1:" and "Recommendation:", with no emoji.
