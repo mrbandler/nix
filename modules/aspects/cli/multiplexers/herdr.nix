@@ -27,6 +27,8 @@
     in
     {
       programs.herdr.enable = true;
+      # the app's terminal backend; the app finds it in ~/.nix-profile/bin
+      home.packages = [ pkgs.herdr-core ];
 
       programs.claude-code.skills.herdr = skill;
 
