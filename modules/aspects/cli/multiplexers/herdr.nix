@@ -1,6 +1,9 @@
 # Agent multiplexer, to replace tuios. herdr's Claude integration writes into the
 # Nix-managed ~/.claude, so its hook script and skill are built here instead.
 {
+  # the desktop app; it updates itself
+  den.aspects.cli.provides.to-hosts.darwin.homebrew.casks = [ "herdr-app" ];
+
   den.aspects.cli.homeManager =
     { lib, pkgs, ... }:
     let
@@ -26,6 +29,10 @@
       programs.herdr.enable = true;
 
       programs.claude-code.skills.herdr = skill;
+
+      # where the installer puts the script; `herdr integration status` looks
+      # for it here to see that the integration is installed
+      home.file.".claude/hooks/herdr-agent-state.sh".source = hook;
 
       # reports the session to herdr so it can resume it after a server restart
       programs.claude-code.settings.hooks.SessionStart = [
