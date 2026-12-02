@@ -91,27 +91,28 @@
             "skill-creator"
           ] (_: "off");
 
-          # Bash runs in a Seatbelt sandbox, so commands can't read secrets the
-          # Read deny rules below only keep from the file tools
+          # The Seatbelt sandbox keeps Bash away from secrets that the Read deny
+          # rules below only keep from the file tools. Bash may read and write
+          # everything else; a narrower deny holds inside the wide allow.
           sandbox = {
             enabled = true;
-            filesystem = {
-              denyRead = [
-                "~/.ssh"
-                "~/.aws"
-                "~/.config/gh"
-                "~/.config/opnix"
-                "~/.local/share/opnix"
-                "**/.env"
-                "**/.env.*"
-              ];
-              # nix and direnv caches outside the project
-              allowWrite = [
-                "~/.cache/nix"
-                "~/.local/state/nix"
-                "~/.local/share/direnv"
-              ];
-            };
+            filesystem =
+              let
+                secrets = [
+                  "~/.ssh"
+                  "~/.aws"
+                  "~/.config/gh"
+                  "~/.config/opnix"
+                  "~/.local/share/opnix"
+                  "**/.env"
+                  "**/.env.*"
+                ];
+              in
+              {
+                allowWrite = [ "/" ];
+                denyRead = secrets;
+                denyWrite = secrets;
+              };
             network = {
               allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
               # allow all hosts; list hosts to block in deniedDomains
