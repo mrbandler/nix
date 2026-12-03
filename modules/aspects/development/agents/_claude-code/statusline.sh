@@ -26,14 +26,14 @@ if [ -z "$jj_root" ] && git -C "$cwd" rev-parse --is-inside-work-tree --quiet >/
     || git -C "$cwd" -c core.fsync=none rev-parse --short HEAD 2>/dev/null)
 fi
 
-# Build sentence-style status line
-result=""
+# Build the status line over three lines, so long parts do not get cut off
+line1=""; line2=""; line3=""
 
 # Model (lead) - bold italic red, like bash indicator in starship
-result+="$(printf '\033[1;3;31m%s\033[0m' "$model")"
+line1+="$(printf '\033[1;3;31m%s\033[0m' "$model")"
 
 # Directory - bold cyan/teal (green-blueish like starship)
-result+="$(printf ' \033[2min\033[0m \033[1;36m%s\033[0m' "$display_dir")"
+line2+="$(printf '\033[2min\033[0m \033[1;36m%s\033[0m' "$display_dir")"
 
 # Git branch + status - bold magenta (matches starship)
 if [ -n "$git_branch" ]; then
@@ -70,7 +70,7 @@ if [ -n "$git_branch" ]; then
     for m in "${markers[@]}"; do joined+="$m"; done
     branch_str+=$(printf " [%b]" "$joined")
   fi
-  result+="$(printf ' \033[2mon\033[0m \033[1;35m%s\033[0m' " $branch_str")"
+  line3+="$(printf '\033[2mon\033[0m \033[1;35m%s\033[0m' " $branch_str")"
 fi
 
 # jj change + nearest bookmark - bold magenta like the git branch
@@ -90,8 +90,8 @@ if [ -n "$jj_root" ]; then
   read -r jj_id jj_markers <<<"$jj_change"
   jj_str="${jj_bookmark:+$jj_bookmark }$jj_id"
   [ -n "$jj_markers" ] && jj_str+=" [${jj_markers// /}]"
-  result+="$(printf ' \033[2mon\033[0m \033[1;35m%s\033[0m' " $jj_str")"
-  [ -n "$jj_desc" ] && result+="$(printf ' \033[3m%s\033[0m' "$jj_desc")"
+  line3+="$(printf '\033[2mon\033[0m \033[1;35m%s\033[0m' " $jj_str")"
+  [ -n "$jj_desc" ] && line3+="$(printf ' \033[3m%s\033[0m' "$jj_desc")"
 fi
 
 # Context usage with progress bar
@@ -142,7 +142,9 @@ if [ -n "$used_pct" ]; then
   filled_text="${padded_label:0:$filled}"
   empty_text="${padded_label:$filled}"
   bar="$(printf "${fg_filled}${bg_filled}%s\033[0m${fg_empty}${bg_empty}%s\033[0m" "$filled_text" "$empty_text")"
-  result+="$(printf ' \033[2mwith context\033[0m %s' "$bar")"
+  line1+="$(printf ' \033[2mwith context\033[0m %s' "$bar")"
 fi
 
-printf '%s' "$result"
+printf '%s\n%s' "$line1" "$line2"
+[ -n "$line3" ] && printf '\n%s' "$line3"
+exit 0
