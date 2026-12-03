@@ -96,8 +96,11 @@
           # everything else; a narrower deny holds inside the wide allow.
           # ~/.config/gh is not in the list: gh cannot run without its config,
           # and a blocked gh retries outside the sandbox.
+          # Off: blocked commands retried outside it anyway, so it gave only
+          # friction. Without it, Bash can read the secrets above through
+          # grep -r or scripts; the Read deny rules catch only cat, head, sed.
           sandbox = {
-            enabled = true;
+            enabled = false;
             filesystem =
               let
                 secrets = [
