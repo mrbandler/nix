@@ -144,13 +144,14 @@
             command = "bash ${./_claude-code/statusline.sh}";
           };
 
-          # Human in the loop at both ends: sessions start by planning, and
+          # Sessions start in auto mode: a classifier reviews each action, and
           # anything that leaves the machine or throws work away asks first.
+          # auto works only from user settings, which this file writes.
           # Paths are ~/ or **/: a bare /path in user settings means ~/.claude.
           # Commits and pushes are gated by the mrbandler plugin's hook, so a
           # session grant can allow them; an ask rule here would override it.
           permissions = {
-            defaultMode = "plan";
+            defaultMode = "auto";
             disableBypassPermissionsMode = "disable";
             # bare domain:* needs Claude Code 2.1.186 or later
             allow = [
