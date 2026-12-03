@@ -94,6 +94,8 @@
           # The Seatbelt sandbox keeps Bash away from secrets that the Read deny
           # rules below only keep from the file tools. Bash may read and write
           # everything else; a narrower deny holds inside the wide allow.
+          # ~/.config/gh is not in the list: gh cannot run without its config,
+          # and a blocked gh retries outside the sandbox.
           sandbox = {
             enabled = true;
             filesystem =
@@ -101,7 +103,6 @@
                 secrets = [
                   "~/.ssh"
                   "~/.aws"
-                  "~/.config/gh"
                   "~/.config/opnix"
                   "~/.local/share/opnix"
                   "**/.env"
@@ -114,7 +115,11 @@
                 denyWrite = secrets;
               };
             network = {
-              allowUnixSockets = [ "/nix/var/nix/daemon-socket/socket" ];
+              allowUnixSockets = [
+                "/nix/var/nix/daemon-socket/socket"
+                # 1Password SSH agent: signs commits and authenticates pushes
+                "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+              ];
               # allow all hosts; list hosts to block in deniedDomains
               allowedDomains = [ "*" ];
               deniedDomains = [ ];
