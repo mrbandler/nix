@@ -7,7 +7,6 @@
         runtimeInputs = [
           pkgs.jq
           pkgs.gnugrep
-          pkgs.gnused
         ];
         text = ''
           # a literal em dash would trip this guard on its own source
@@ -49,7 +48,6 @@
         runtimeInputs = [
           pkgs.jq
           pkgs.gnugrep
-          pkgs.gnused
         ];
         text = ''
           ${grants}
@@ -89,7 +87,6 @@
         name = "mrbandler-grant";
         runtimeInputs = [
           pkgs.jq
-          pkgs.gnugrep
           pkgs.gnused
         ];
         text = ''
@@ -106,11 +103,7 @@
 
       revoke = pkgs.writeShellApplication {
         name = "mrbandler-revoke";
-        runtimeInputs = [
-          pkgs.jq
-          pkgs.gnugrep
-          pkgs.gnused
-        ];
+        runtimeInputs = [ pkgs.jq ];
         text = ''
           ${grants}
           rm -f "$grants/$(jq -r '.session_id')"
