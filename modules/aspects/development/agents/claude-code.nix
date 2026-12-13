@@ -61,8 +61,7 @@
           model = "opus";
           # keeps a session working while the primary model is unavailable
           fallbackModel = [ "sonnet" ];
-          # model default is medium for the 5.5 family
-          effortLevel = "high";
+          effortLevel = "medium";
           # reviews often pause a session longer than the 5m default
           promptCacheTtl = "1h";
           showThinkingSummaries = true;
