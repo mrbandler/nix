@@ -191,6 +191,10 @@
               source = "github";
               repo = "trailofbits/skills";
             };
+            humanizer.source = {
+              source = "github";
+              repo = "blader/humanizer";
+            };
           };
 
           enabledPlugins = {
@@ -227,6 +231,8 @@
             "skill-creator@claude-plugins-official" = true;
             "plugin-dev@claude-plugins-official" = true;
             "chrome-devtools-mcp@claude-plugins-official" = true;
+            # skill only: rewrites prose that reads as AI-written
+            "humanizer@humanizer" = true;
 
             # synced from the claude.ai account: its skills compete with
             # mattpocock-skills and /code-review, its MCP servers are unauthenticated
