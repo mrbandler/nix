@@ -1,12 +1,9 @@
-# Code graph for agents, as an MCP server only. Gortex's own installer adds
-# hooks that deny Read and redirect Grep, Glob, Bash and Edit, and it writes the
-# Nix-managed settings.json, so never run `gortex install` or `gortex init`.
+# never run gortex install or init: they overwrite settings.json
 {
   den.aspects.development.homeManager =
     { lib, pkgs, ... }:
     let
       version = "0.64.12";
-      # not in nixpkgs; the release binaries
       assets = {
         aarch64-darwin = {
           name = "darwin_arm64";
@@ -39,7 +36,6 @@
     {
       home.packages = [ gortex ];
 
-      # `gortex mcp` starts the daemon itself
       programs.claude-code.mcpServers.gortex = {
         command = lib.getExe gortex;
         args = [ "mcp" ];

@@ -7,13 +7,7 @@
       ...
     }:
     let
-      # LSP servers start by name from Claude Code's own PATH, so the language
-      # servers from each project's devenv never start. This local plugin
-      # starts them through `direnv exec` in the project dir instead.
-      # Commands and extension maps follow the official claude-plugins-official
-      # LSP plugins; add a language when a devenv has its server.
-      # Godot serves GDScript LSP over TCP; this stdio bridge starts a
-      # headless Godot per project, with `godot` from the project's devenv
+      # Godot serves LSP over TCP; this bridges it to stdio
       gdscriptBridge = pkgs.fetchFromGitHub {
         owner = "twaananen";
         repo = "claude-code-gdscript";
@@ -21,9 +15,6 @@
         hash = "sha256-eCD0UkK+uqptKgygx4MkBL3inlp6V5NjHzNjZF7Oe6U=";
       };
 
-      # name = { cmd = server command; languages.<LSP language id> = file
-      # extensions; extra = more
-      # lspServers fields }
       servers = {
         nixd = {
           cmd = [ "nixd" ];
@@ -117,7 +108,6 @@
           ];
           languages.markdown = [ ".md" ];
         };
-        # also serves Terraform: it maps the terraform language ids to these
         tofu-ls = {
           cmd = [
             "tofu-ls"

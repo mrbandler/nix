@@ -7,17 +7,12 @@
       ...
     }:
     let
-      # Project toolchains come from devenv through direnv. The desktop app
-      # never enters a direnv'd shell, so the agent's Bash commands get the
-      # project environment from this hook instead (it reaches Bash only, not
-      # LSP or MCP servers).
       direnvEnv = {
         type = "command";
         command = ''[ -n "$CLAUDE_ENV_FILE" ] && ${lib.getExe config.programs.direnv.package} export bash > "$CLAUDE_ENV_FILE" || true'';
       };
 
-      # jj usage guide, tested on jj 0.46. Its colocated section sends the
-      # agent to `git checkout`; changes should go through jj only.
+      # drop the colocated section: it says to use git checkout
       jujutsuSkill = pkgs.runCommandLocal "jujutsu-skill" { } ''
         cp -r ${
           pkgs.fetchFromGitHub {
@@ -32,7 +27,7 @@
         ! grep -q 'git checkout' $out/SKILL.md
       '';
 
-      # LLM council (Karpathy method); the repo has no license, personal use only
+      # no license: personal use only
       llmCouncil = pkgs.fetchFromGitHub {
         owner = "aiwithremy";
         repo = "claude-skills-llm-council";
@@ -44,7 +39,6 @@
       programs.claude-code = {
         enable = true;
 
-        # the pinned nixpkgs build, instead of an unpinned `nix run github:`
         mcpServers.nixos.command = lib.getExe pkgs.mcp-nixos;
 
         context = ./_claude-code/CLAUDE.md;
@@ -55,18 +49,14 @@
         skills.llm-council = llmCouncil;
 
         settings = {
-          # matches the style's `name`, case-sensitive
           outputStyle = "Absolute";
 
           model = "opus";
-          # keeps a session working while the primary model is unavailable
           fallbackModel = [ "sonnet" ];
           effortLevel = "medium";
-          # reviews often pause a session longer than the 5m default
           promptCacheTtl = "1h";
           showThinkingSummaries = true;
 
-          # Approvals reach the phone and wait for an answer
           inputNeededNotifEnabled = true;
           dialogExpiry = "never";
 
@@ -75,12 +65,8 @@
           spinnerTipsEnabled = false;
           feedbackSurveyRate = 0;
           cleanupPeriodDays = 90;
-          # each session starts from the repo and CLAUDE.md only, not from
-          # notes kept by earlier sessions
           autoMemoryEnabled = false;
 
-          # claude.ai synced skills that coding sessions don't need;
-          # skill-creator duplicates the plugin of the same name
           skillOverrides = lib.genAttrs [
             "docx"
             "pptx"
@@ -93,8 +79,6 @@
             "skill-creator"
           ] (_: "off");
 
-          # written by the desktop app before this file was managed; kept so
-          # the takeover below loses nothing
           agentPushNotifEnabled = true;
 
           attribution = {
@@ -108,17 +92,10 @@
             command = "bash ${./_claude-code/statusline.sh}";
           };
 
-          # Sessions start in auto mode: a classifier reviews each action, and
-          # anything that leaves the machine or throws work away asks first.
-          # auto works only from user settings, which this file writes.
-          # Paths are ~/ or **/: a bare /path in user settings means ~/.claude.
-          # The mrbandler plugin's gate holds every git, jj and gh rule, so a
-          # session grant can allow commits and pushes; an ask rule here
-          # would override it.
+          # bare /path here means ~/.claude; use ~/ or **/
           permissions = {
             defaultMode = "auto";
             disableBypassPermissionsMode = "disable";
-            # bare domain:* needs Claude Code 2.1.186 or later
             allow = [
               "WebFetch(domain:*)"
               "WebSearch"
@@ -160,27 +137,21 @@
           };
 
           enabledPlugins = {
-            # Core: grilling, GLOSSARY.md, ADRs and deep-module design
             "mattpocock-skills@claude-plugins-official" = true;
             "security-guidance@claude-plugins-official" = true;
             "ponytail@ponytail" = true;
             "remember@claude-plugins-official" = false;
 
-            # Rust
             "rust-best-practices@neoeinstein-plugins" = true;
             "rust-review@trailofbits" = true;
             "mutation-testing@trailofbits" = true;
             "property-based-testing@trailofbits" = true;
 
-            # Tools
             "skill-creator@claude-plugins-official" = true;
             "plugin-dev@claude-plugins-official" = true;
             "chrome-devtools-mcp@claude-plugins-official" = true;
-            # skill only: rewrites prose that reads as AI-written
             "humanizer@humanizer" = true;
 
-            # synced from the claude.ai account: its skills compete with
-            # mattpocock-skills and /code-review, its MCP servers are unauthenticated
             "engineering@synced" = false;
           };
         };

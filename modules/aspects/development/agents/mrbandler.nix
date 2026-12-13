@@ -2,10 +2,6 @@
   den.aspects.development.homeManager =
     { lib, pkgs, ... }:
     let
-      # CLAUDE.md bans em dashes and self credit in anything written for me.
-      # A prompt rule can slip; this hook blocks the tool call instead, for
-      # files and for commands that publish text. Chat replies stay a prompt
-      # rule, since no hook sees them.
       guard = pkgs.writeShellApplication {
         name = "mrbandler-text-guard";
         runtimeInputs = [
@@ -14,7 +10,7 @@
           pkgs.gnused
         ];
         text = ''
-          # the character itself would trip this guard on its own source
+          # a literal em dash would trip this guard on its own source
           emdash=$'\xe2\x80\x94'
 
           input=$(cat)
@@ -28,7 +24,6 @@
               else "" end
             // ""' <<<"$input")
 
-          # other commands may well mention an em dash, e.g. a grep for one
           if [ "$tool" = Bash ] && ! grep -Eq \
             '(git (commit|tag)|jj (describe|commit|new)|gh (pr|issue|release) (create|edit|comment))' \
             <<<"$text"; then
@@ -46,12 +41,7 @@
         '';
       };
 
-      # All git, jj and gh rules live here. Force push is denied. Commands
-      # that throw work away ask every time. Commits and pushes ask unless I
-      # typed `grant: commit` or `grant: push` in this session. Settings `ask`
-      # rules can't do this: they win over every allow, including "don't ask
-      # again". Grants live outside the repo, keyed by session id, and end
-      # with the session.
+      # settings ask rules override grants, so all VCS rules live here
       grants = ''grants="''${XDG_STATE_HOME:-$HOME/.local/state}/claude-grants"'';
 
       gate = pkgs.writeShellApplication {
@@ -73,11 +63,8 @@
             exit 0
           }
 
-          # ponytail: plain string matching; an agent that obfuscates the
-          # command gets past it. Upgrade path is a root-owned grants dir.
+          # ponytail: plain grep; an obfuscated command gets past it
           grep -qF claude-grants <<<"$cmd" && decide deny "grants are set by Michael's prompt only"
-          # Match only at command position (line start or after ; & ( or an
-          # unescaped |), so a grep that quotes "git push" does not trip it.
           at='(^|[;&(]|[^\\]\|)\s*'
           grep -Eq "''${at}git( -C \S+)? push\b.*( -f\b| --force)" <<<"$cmd" && decide deny "force push is never allowed"
           grep -Eq "''${at}(git( -C \S+)? (reset --hard|clean)|jj( -R \S+)? (abandon|op restore))\b" <<<"$cmd" &&
@@ -188,7 +175,6 @@
       };
     in
     {
-      # docs-lookup skill; anonymous lookups, replaces the context7 MCP plugin
       home.packages = [ pkgs.ctx7 ];
 
       programs.claude-code.plugins.mrbandler = plugin;

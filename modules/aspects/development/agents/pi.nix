@@ -1,4 +1,3 @@
-# Pi coding agent; zeus-only for now, as in the old config
 {
   den.aspects.development.homeManager =
     { lib, pkgs, ... }:
