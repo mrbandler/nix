@@ -164,22 +164,7 @@
             "mattpocock-skills@claude-plugins-official" = true;
             "security-guidance@claude-plugins-official" = true;
             "ponytail@ponytail" = true;
-
-            # replaced by mattpocock-skills; forced its process on every task
-            "superpowers@claude-plugins-official" = false;
-            # absolute.md now holds the voice and reply-shape rules
-            "caveman@caveman" = false;
-            "i-have-adhd@i-have-adhd" = false;
-            # built-in /code-review covers review; CLAUDE.md is kept by hand
-            "pr-review-toolkit@claude-plugins-official" = false;
-            "claude-md-management@claude-plugins-official" = false;
-            # session memory makes the start state differ from one session
-            # to the next
             "remember@claude-plugins-official" = false;
-
-            # LSP: devenv-lsp.nix starts the servers from each project's devenv
-            # and turns off the official plugins it replaces; no Lua projects
-            "lua-lsp@claude-plugins-official" = false;
 
             # Rust
             "rust-best-practices@neoeinstein-plugins" = true;
@@ -188,8 +173,6 @@
             "property-based-testing@trailofbits" = true;
 
             # Tools
-            # duplicates the built-in /simplify
-            "code-simplifier@claude-plugins-official" = false;
             "skill-creator@claude-plugins-official" = true;
             "plugin-dev@claude-plugins-official" = true;
             "chrome-devtools-mcp@claude-plugins-official" = true;
@@ -199,11 +182,6 @@
             # synced from the claude.ai account: its skills compete with
             # mattpocock-skills and /code-review, its MCP servers are unauthenticated
             "engineering@synced" = false;
-
-            # Output styles: both injected overlapping instructions into
-            # every session
-            "explanatory-output-style@claude-plugins-official" = false;
-            "learning-output-style@claude-plugins-official" = false;
           };
         };
       };

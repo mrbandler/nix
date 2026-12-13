@@ -22,7 +22,7 @@
       };
 
       # name = { cmd = server command; languages.<LSP language id> = file
-      # extensions; replaces = the official plugin to turn off; extra = more
+      # extensions; extra = more
       # lspServers fields }
       servers = {
         nixd = {
@@ -32,17 +32,14 @@
         rust-analyzer = {
           cmd = [ "rust-analyzer" ];
           languages.rust = [ ".rs" ];
-          replaces = "rust-analyzer-lsp";
         };
         gopls = {
           cmd = [ "gopls" ];
           languages.go = [ ".go" ];
-          replaces = "gopls-lsp";
         };
         csharp-ls = {
           cmd = [ "csharp-ls" ];
           languages.csharp = [ ".cs" ];
-          replaces = "csharp-lsp";
         };
         clangd = {
           cmd = [
@@ -64,7 +61,6 @@
               ".H"
             ];
           };
-          replaces = "clangd-lsp";
         };
         typescript = {
           cmd = [
@@ -85,7 +81,6 @@
             ];
             javascriptreact = [ ".jsx" ];
           };
-          replaces = "typescript-lsp";
         };
         pyright = {
           cmd = [
@@ -96,7 +91,6 @@
             ".py"
             ".pyi"
           ];
-          replaces = "pyright-lsp";
         };
         taplo = {
           cmd = [
@@ -173,11 +167,5 @@
     in
     {
       programs.claude-code.plugins.devenv-lsp = plugin;
-
-      # the official plugins look the servers up on PATH and would claim
-      # the same extensions
-      programs.claude-code.settings.enabledPlugins = lib.mapAttrs' (
-        _: s: lib.nameValuePair "${s.replaces}@claude-plugins-official" false
-      ) (lib.filterAttrs (_: s: s ? replaces) servers);
     };
 }
