@@ -150,8 +150,9 @@
           # anything that leaves the machine or throws work away asks first.
           # auto works only from user settings, which this file writes.
           # Paths are ~/ or **/: a bare /path in user settings means ~/.claude.
-          # Commits and pushes are gated by the mrbandler plugin's hook, so a
-          # session grant can allow them; an ask rule here would override it.
+          # The mrbandler plugin's gate holds every git, jj and gh rule, so a
+          # session grant can allow commits and pushes; an ask rule here
+          # would override it.
           permissions = {
             defaultMode = "auto";
             disableBypassPermissionsMode = "disable";
@@ -160,15 +161,7 @@
               "WebFetch(domain:*)"
               "WebSearch"
             ];
-            ask = [
-              "Bash(git reset --hard *)"
-              "Bash(git clean *)"
-              "Bash(jj abandon *)"
-              "Bash(jj op restore *)"
-            ];
             deny = [
-              "Bash(git push --force *)"
-              "Bash(git push -f *)"
               "Edit(~/.local/state/claude-grants/**)"
               "Read(~/.ssh/**)"
               "Read(~/.aws/**)"

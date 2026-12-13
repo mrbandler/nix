@@ -46,10 +46,12 @@
         '';
       };
 
-      # Commits and pushes ask every time, unless I typed `grant: commit` or
-      # `grant: push` in this session. Settings `ask` rules can't do this:
-      # they win over every allow, including "don't ask again". Grants live
-      # outside the repo, keyed by session id, and end with the session.
+      # All git, jj and gh rules live here. Force push is denied. Commands
+      # that throw work away ask every time. Commits and pushes ask unless I
+      # typed `grant: commit` or `grant: push` in this session. Settings `ask`
+      # rules can't do this: they win over every allow, including "don't ask
+      # again". Grants live outside the repo, keyed by session id, and end
+      # with the session.
       grants = ''grants="''${XDG_STATE_HOME:-$HOME/.local/state}/claude-grants"'';
 
       gate = pkgs.writeShellApplication {
@@ -78,6 +80,8 @@
           # unescaped |), so a grep that quotes "git push" does not trip it.
           at='(^|[;&(]|[^\\]\|)\s*'
           grep -Eq "''${at}git( -C \S+)? push\b.*( -f\b| --force)" <<<"$cmd" && decide deny "force push is never allowed"
+          grep -Eq "''${at}(git( -C \S+)? (reset --hard|clean)|jj( -R \S+)? (abandon|op restore))\b" <<<"$cmd" &&
+            decide ask "this command throws work away and needs approval every time"
 
           if grep -Eq "''${at}(git( -C \S+)? push|jj( -R \S+)? git push|gh pr create)\b" <<<"$cmd"; then
             kind=push
