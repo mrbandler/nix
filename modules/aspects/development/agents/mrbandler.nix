@@ -74,11 +74,14 @@
           # ponytail: plain string matching; an agent that obfuscates the
           # command gets past it. Upgrade path is a root-owned grants dir.
           grep -qF claude-grants <<<"$cmd" && decide deny "grants are set by Michael's prompt only"
-          grep -Eq '\bgit( -C \S+)? push\b.*( -f\b| --force)' <<<"$cmd" && decide deny "force push is never allowed"
+          # Match only at command position (line start or after ; & ( or an
+          # unescaped |), so a grep that quotes "git push" does not trip it.
+          at='(^|[;&(]|[^\\]\|)\s*'
+          grep -Eq "''${at}git( -C \S+)? push\b.*( -f\b| --force)" <<<"$cmd" && decide deny "force push is never allowed"
 
-          if grep -Eq '\bgit( -C \S+)? push\b|\bjj( -R \S+)? git push\b|\bgh pr (create|merge)\b' <<<"$cmd"; then
+          if grep -Eq "''${at}(git( -C \S+)? push|jj( -R \S+)? git push|gh pr create)\b" <<<"$cmd"; then
             kind=push
-          elif grep -Eq '\bgit( -C \S+)? commit\b|\bjj( -R \S+)? commit\b' <<<"$cmd"; then
+          elif grep -Eq "''${at}(git( -C \S+)?|jj( -R \S+)?) commit\b" <<<"$cmd"; then
             kind=commit
           else
             exit 0
