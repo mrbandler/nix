@@ -5,6 +5,7 @@ input=$(cat)
 
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd')
 model=$(echo "$input" | jq -r '.model.display_name // .model.id')
+effort=$(echo "$input" | jq -r '.effort.level // empty')
 used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 ctx_size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
 input_tokens=$(echo "$input" | jq -r '.context_window.current_usage.input_tokens // 0')
@@ -31,6 +32,7 @@ line1=""; line2=""; line3=""
 
 # Model (lead) - bold italic red, like bash indicator in starship
 line1+="$(printf '\033[1;3;31m%s\033[0m' "$model")"
+[ -n "$effort" ] && line1+="$(printf ' \033[3;31m(%s)\033[0m' "$effort")"
 
 # Directory - bold cyan/teal (green-blueish like starship)
 line2+="$(printf '\033[2min\033[0m \033[1;36m%s\033[0m' "$display_dir")"
@@ -100,15 +102,19 @@ if [ -n "$used_pct" ]; then
   # Calculate used tokens (input + cache)
   used_tokens=$(( input_tokens + cache_create + cache_read ))
   # Pick colors by absolute tokens, so the warning is the same for every window size
+  # Zones after Matt Pocock's "smart zone" and "dumb zone"
   if [ "$used_tokens" -ge 200000 ]; then
     fg_filled='\033[30m'; bg_filled='\033[41m'    # black on red bg
     fg_empty='\033[31m'; bg_empty='\033[100m'     # red on dark gray
+    zone='dumb'
   elif [ "$used_tokens" -ge 150000 ]; then
     fg_filled='\033[30m'; bg_filled='\033[43m'    # black on yellow bg
     fg_empty='\033[33m'; bg_empty='\033[100m'     # yellow on dark gray
+    zone='fading'
   else
     fg_filled='\033[30m'; bg_filled='\033[42m'    # black on green bg
     fg_empty='\033[32m'; bg_empty='\033[100m'     # green on dark gray
+    zone='smart'
   fi
   # Format token count with best unit (k or m)
   if [ "$used_tokens" -ge 1000000 ] 2>/dev/null; then
@@ -142,7 +148,7 @@ if [ -n "$used_pct" ]; then
   filled_text="${padded_label:0:$filled}"
   empty_text="${padded_label:$filled}"
   bar="$(printf "${fg_filled}${bg_filled}%s\033[0m${fg_empty}${bg_empty}%s\033[0m" "$filled_text" "$empty_text")"
-  line1+="$(printf ' \033[2mwith context\033[0m %s' "$bar")"
+  line1+="$(printf ' \033[2mwith\033[0m \033[1m%b%s\033[0m \033[2mcontext\033[0m %s' "$fg_empty" "$zone" "$bar")"
 fi
 
 printf '%s\n%s' "$line1" "$line2"
