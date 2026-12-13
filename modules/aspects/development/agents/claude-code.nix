@@ -76,6 +76,9 @@
           spinnerTipsEnabled = false;
           feedbackSurveyRate = 0;
           cleanupPeriodDays = 90;
+          # each session starts from the repo and CLAUDE.md only, not from
+          # notes kept by earlier sessions
+          autoMemoryEnabled = false;
 
           # claude.ai synced skills that coding sessions don't need;
           # skill-creator duplicates the plugin of the same name
@@ -201,7 +204,6 @@
           enabledPlugins = {
             # Core: grilling, GLOSSARY.md, ADRs and deep-module design
             "mattpocock-skills@claude-plugins-official" = true;
-            "remember@claude-plugins-official" = true;
             "security-guidance@claude-plugins-official" = true;
             "ponytail@ponytail" = true;
 
@@ -213,6 +215,9 @@
             # built-in /code-review covers review; CLAUDE.md is kept by hand
             "pr-review-toolkit@claude-plugins-official" = false;
             "claude-md-management@claude-plugins-official" = false;
+            # session memory makes the start state differ from one session
+            # to the next
+            "remember@claude-plugins-official" = false;
 
             # LSP: devenv-lsp.nix starts the servers from each project's devenv
             # and turns off the official plugins it replaces; no Lua projects
