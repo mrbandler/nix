@@ -183,7 +183,7 @@
           }
 
           window-rule {
-            match app-id="^zapfast$"
+            match app-id="^com\\.github\\.dagmoller\\.whatsapp-electron$"
             match app-id="^org\\.telegram\\.desktop$"
             open-on-workspace "2"
             default-column-width { proportion 0.5; }
@@ -196,7 +196,7 @@
           }
 
           window-rule {
-            match app-id="^spotifast$"
+            match app-id="(?i)^spotify$"
             open-on-workspace "3"
             default-column-width { proportion 1.0; }
           }
@@ -204,10 +204,10 @@
           spawn-at-startup "capacities"
           spawn-at-startup "zen-beta"
           spawn-at-startup "claude-desktop"
-          spawn-at-startup "zapfast"
+          spawn-at-startup "whatsapp-electron"
           spawn-at-startup "Telegram"
           spawn-at-startup "vesktop"
-          spawn-at-startup "spotifast"
+          spawn-at-startup "spotify"
         '';
       };
   };
