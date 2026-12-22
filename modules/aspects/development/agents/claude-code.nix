@@ -134,6 +134,10 @@
               source = "github";
               repo = "blader/humanizer";
             };
+            gm-apprentice.source = {
+              source = "github";
+              repo = "AntTheLimey/gm-apprentice";
+            };
           };
 
           enabledPlugins = {
@@ -151,6 +155,7 @@
             "plugin-dev@claude-plugins-official" = true;
             "chrome-devtools-mcp@claude-plugins-official" = true;
             "humanizer@humanizer" = true;
+            "gm-apprentice@gm-apprentice" = true;
 
             "engineering@synced" = false;
           };
