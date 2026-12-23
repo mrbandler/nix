@@ -51,7 +51,7 @@
         settings = {
           outputStyle = "Absolute";
 
-          model = "opus";
+          model = "claude-opus-5-6";
           fallbackModel = [ "sonnet" ];
           effortLevel = "medium";
           promptCacheTtl = "1h";
