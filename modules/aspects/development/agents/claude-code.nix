@@ -142,6 +142,10 @@
               source = "github";
               repo = "pbakaus/impeccable";
             };
+            heydamir.source = {
+              source = "github";
+              repo = "heydamir/unslop";
+            };
           };
 
           enabledPlugins = {
@@ -160,6 +164,7 @@
             "chrome-devtools-mcp@claude-plugins-official" = true;
             "frontend-design@claude-plugins-official" = true;
             "impeccable@impeccable" = true;
+            "unslop@heydamir" = true;
             "humanizer@humanizer" = true;
             "gm-apprentice@gm-apprentice" = true;
 
