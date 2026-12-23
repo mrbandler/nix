@@ -138,6 +138,10 @@
               source = "github";
               repo = "AntTheLimey/gm-apprentice";
             };
+            impeccable.source = {
+              source = "github";
+              repo = "pbakaus/impeccable";
+            };
           };
 
           enabledPlugins = {
@@ -154,6 +158,8 @@
             "skill-creator@claude-plugins-official" = true;
             "plugin-dev@claude-plugins-official" = true;
             "chrome-devtools-mcp@claude-plugins-official" = true;
+            "frontend-design@claude-plugins-official" = true;
+            "impeccable@impeccable" = true;
             "humanizer@humanizer" = true;
             "gm-apprentice@gm-apprentice" = true;
 
