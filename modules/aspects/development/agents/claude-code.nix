@@ -41,6 +41,12 @@
 
         mcpServers.nixos.command = lib.getExe pkgs.mcp-nixos;
 
+        # the Thymer desktop app serves this while it runs
+        mcpServers.thymer = {
+          type = "http";
+          url = "http://127.0.0.1:13100";
+        };
+
         context = ./_claude-code/CLAUDE.md;
 
         outputStyles.absolute = ./_claude-code/output-styles/absolute.md;
