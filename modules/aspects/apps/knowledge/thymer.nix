@@ -1,41 +1,19 @@
 # no cask and not in nixpkgs: package the vendor builds
 {
   den.aspects.apps.homeManager =
-    { lib, pkgs, ... }:
+    {
+      lib,
+      pkgs,
+      sources,
+      ...
+    }:
     let
-      inherit (pkgs.stdenv.hostPlatform) isDarwin system;
+      inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
-      version = "1.0.20";
-      cliVersion = "0.4.0-202605271535";
+      app = if isDarwin then sources.thymer-darwin else sources.thymer-linux;
+      cliSource = if isDarwin then sources.thymercli-darwin else sources.thymercli-linux;
 
-      assets = {
-        aarch64-darwin = {
-          app = {
-            name = "Thymer-${version}-arm64.dmg";
-            hash = "sha256-ye+PNRNUgZbU2pqphN3NpFrTH88wHER3EaTEz4VgHrA=";
-          };
-          cli = {
-            name = "mac-arm64";
-            hash = "sha256-XryMxCLc9Ps9Wawa0kS4KPavIzbQqdEAYfa1RVPONeA=";
-          };
-        };
-        x86_64-linux = {
-          app = {
-            name = "Thymer-${version}.AppImage";
-            hash = "sha256-Lf3q1nw8BdJR7G5BIBNmfzBLDiEI7dMqUyx2g0xNWgQ=";
-          };
-          cli = {
-            name = "linux-amd64";
-            hash = "sha256-0ng0HMLIY+bsoNdlwkR3zsUvrZ6E4/wSpjF9oz93TzQ=";
-          };
-        };
-      };
-      asset = assets.${system};
-
-      src = pkgs.fetchurl {
-        url = "https://updates.thymer.com/desktop/${asset.app.name}";
-        inherit (asset.app) hash;
-      };
+      inherit (app) version src;
       meta = {
         license = lib.licenses.unfree;
         mainProgram = "thymer";
@@ -74,11 +52,7 @@
       # the source on GitHub is older than this release
       cli = pkgs.stdenvNoCC.mkDerivation {
         pname = "thymercli";
-        version = cliVersion;
-        src = pkgs.fetchurl {
-          url = "https://thymer.com/assets/downloads/cli/thymercli-${cliVersion}-${asset.cli.name}";
-          inherit (asset.cli) hash;
-        };
+        inherit (cliSource) version src;
         dontUnpack = true;
         dontFixup = true;
         installPhase = ''

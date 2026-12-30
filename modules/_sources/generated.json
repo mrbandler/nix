@@ -1,0 +1,137 @@
+{
+    "gitunia-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gitunia-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-T36yV1cOVyjMVfvYeWbFe+xYinFXrfLWXUG31mVXWMc=",
+            "type": "url",
+            "url": "https://github.com/Aleksanderis/Gitunia/releases/download/v0.29.0/gitunia-0.29.0-osx-arm64.tar.gz"
+        },
+        "version": "0.29.0"
+    },
+    "gitunia-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gitunia-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-v30pYq9ulppcNvOupk2KheCgp9Ke0PHtj7z2tk6kEQI=",
+            "type": "url",
+            "url": "https://github.com/Aleksanderis/Gitunia/releases/download/v0.29.0/gitunia-0.29.0-linux-x64.tar.gz"
+        },
+        "version": "0.29.0"
+    },
+    "gortex-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gortex-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ZwNXEqH0VNQF6xOtyRGGr7Xw40COntNVGxWSlF42zJg=",
+            "type": "url",
+            "url": "https://github.com/zzet/gortex/releases/download/v0.64.16/gortex_darwin_arm64.tar.gz"
+        },
+        "version": "0.64.16"
+    },
+    "gortex-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "gortex-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-B3x1e1sEXbYTO80oUE9v2B6FKvy0l/yE7r9wNqSvQVM=",
+            "type": "url",
+            "url": "https://github.com/zzet/gortex/releases/download/v0.64.16/gortex_linux_amd64.tar.gz"
+        },
+        "version": "0.64.16"
+    },
+    "orca-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "orca-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-itdA4uMdlrpFwl4yL9ONBtXiBBtB2Xi14dlADiXuhwI=",
+            "type": "url",
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.328/orca-linux.AppImage"
+        },
+        "version": "1.4.328"
+    },
+    "thymer-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "thymer-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ye+PNRNUgZbU2pqphN3NpFrTH88wHER3EaTEz4VgHrA=",
+            "type": "url",
+            "url": "https://updates.thymer.com/desktop/Thymer-1.0.20-arm64.dmg"
+        },
+        "version": "1.0.20"
+    },
+    "thymer-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "thymer-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Lf3q1nw8BdJR7G5BIBNmfzBLDiEI7dMqUyx2g0xNWgQ=",
+            "type": "url",
+            "url": "https://updates.thymer.com/desktop/Thymer-1.0.20.AppImage"
+        },
+        "version": "1.0.20"
+    },
+    "thymercli-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "thymercli-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-XryMxCLc9Ps9Wawa0kS4KPavIzbQqdEAYfa1RVPONeA=",
+            "type": "url",
+            "url": "https://thymer.com/assets/downloads/cli/thymercli-0.4.0-202605271535-mac-arm64"
+        },
+        "version": "0.4.0-202605271535"
+    },
+    "thymercli-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "thymercli-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-0ng0HMLIY+bsoNdlwkR3zsUvrZ6E4/wSpjF9oz93TzQ=",
+            "type": "url",
+            "url": "https://thymer.com/assets/downloads/cli/thymercli-0.4.0-202605271535-linux-amd64"
+        },
+        "version": "0.4.0-202605271535"
+    }
+}

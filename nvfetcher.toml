@@ -1,0 +1,47 @@
+# Vendor downloads that no flake input covers. update.yml runs nvfetcher, which
+# writes the newest versions and hashes to modules/_sources/.
+
+[orca-linux]
+src.github = "stablyai/orca"
+src.prefix = "v"
+fetch.url = "https://github.com/stablyai/orca/releases/download/v$ver/orca-linux.AppImage"
+
+[gitunia-darwin]
+src.github = "Aleksanderis/Gitunia"
+src.prefix = "v"
+fetch.url = "https://github.com/Aleksanderis/Gitunia/releases/download/v$ver/gitunia-$ver-osx-arm64.tar.gz"
+
+[gitunia-linux]
+src.github = "Aleksanderis/Gitunia"
+src.prefix = "v"
+fetch.url = "https://github.com/Aleksanderis/Gitunia/releases/download/v$ver/gitunia-$ver-linux-x64.tar.gz"
+
+[gortex-darwin]
+src.github = "zzet/gortex"
+src.prefix = "v"
+fetch.url = "https://github.com/zzet/gortex/releases/download/v$ver/gortex_darwin_arm64.tar.gz"
+
+[gortex-linux]
+src.github = "zzet/gortex"
+src.prefix = "v"
+fetch.url = "https://github.com/zzet/gortex/releases/download/v$ver/gortex_linux_amd64.tar.gz"
+
+[thymer-darwin]
+src.webpage = "https://updates.thymer.com/desktop/latest-mac.yml"
+src.regex = "version: ([0-9.]+)"
+fetch.url = "https://updates.thymer.com/desktop/Thymer-$ver-arm64.dmg"
+
+[thymer-linux]
+src.webpage = "https://updates.thymer.com/desktop/latest-linux.yml"
+src.regex = "version: ([0-9.]+)"
+fetch.url = "https://updates.thymer.com/desktop/Thymer-$ver.AppImage"
+
+[thymercli-darwin]
+src.webpage = "https://thymer.com/mcp"
+src.regex = "thymercli-([0-9.]+-[0-9]+)-mac-arm64"
+fetch.url = "https://thymer.com/assets/downloads/cli/thymercli-$ver-mac-arm64"
+
+[thymercli-linux]
+src.webpage = "https://thymer.com/mcp"
+src.regex = "thymercli-([0-9.]+-[0-9]+)-linux-amd64"
+fetch.url = "https://thymer.com/assets/downloads/cli/thymercli-$ver-linux-amd64"

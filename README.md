@@ -104,10 +104,13 @@ nix flake check
 
 ## Updates
 
-Inputs are updated through pull requests, never on a machine:
+Inputs and vendor apps are updated through pull requests, never on a machine. Vendor
+apps are the downloads in [`nvfetcher.toml`](nvfetcher.toml) that no flake input covers;
+`nix run nixpkgs#nvfetcher -- -o modules/_sources` writes their versions and hashes, and
+[`modules/sources.nix`](modules/sources.nix) passes them to the aspects as `sources`:
 
 1. [`update.yml`](.github/workflows/update.yml) runs every Monday (or on demand from the
-   Actions tab) and opens a pull request listing every input
+   Actions tab) and opens one pull request listing every input and vendor app
    that moved, with auto-merge enabled.
 2. [`ci.yml`](.github/workflows/ci.yml) lints first (nothing else runs if that fails),
    then discovers the hosts from the flake, builds each host closure on a runner of its
