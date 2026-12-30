@@ -455,6 +455,26 @@
         "type": "github"
       }
     },
+    "hyperbox": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798644127,
+        "narHash": "sha256-ilU4ThJaVosknMO/jSXtPSsuaIliqj1QZlI23gn066c=",
+        "owner": "daedlock",
+        "repo": "hyperbox",
+        "rev": "52aac0651549efe8cb4f3c8fbd5da9702acf0217",
+        "type": "github"
+      },
+      "original": {
+        "owner": "daedlock",
+        "repo": "hyperbox",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -707,6 +727,7 @@
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "hyperbox": "hyperbox",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs_3",
         "nur": "nur",
