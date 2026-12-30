@@ -110,8 +110,8 @@ apps are the downloads in [`nvfetcher.toml`](nvfetcher.toml) that no flake input
 [`modules/sources.nix`](modules/sources.nix) passes them to the aspects as `sources`:
 
 1. [`update.yml`](.github/workflows/update.yml) runs every Monday (or on demand from the
-   Actions tab) and opens one pull request listing every input and vendor app
-   that moved, with auto-merge enabled.
+   Actions tab) and opens up to two pull requests: one listing every input that moved,
+   with auto-merge enabled, and one listing every vendor app that moved, to merge by hand.
 2. [`ci.yml`](.github/workflows/ci.yml) lints first (nothing else runs if that fails),
    then discovers the hosts from the flake, builds each host closure on a runner of its
    architecture, pushes it to the Cachix cache and posts the **update report** on the PR
@@ -125,7 +125,7 @@ apps are the downloads in [`nvfetcher.toml`](nvfetcher.toml) that no flake input
    - freshness of every app installed by the configuration (`environment.systemPackages`
      and `home.packages`): nixpkgs version vs upstream on Repology, and open nixpkgs
      bump PRs with [nixpkgs-tracker](https://nixpkgs-tracker.ocfox.me) links
-3. The PR merges on its own once the `CI` check is green. Main therefore only ever
+3. The input PR merges on its own once the `CI` check is green. Main therefore only ever
    contains configurations that built.
 4. Each machine switches when it suits me. The closure CI built is in the cache, so a
    switch after an update is a download:
