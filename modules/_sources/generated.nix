@@ -110,4 +110,12 @@
       sha256 = "sha256-kdoCioXN8h6DwKLSv3/x0UASOO95oMsjwMxf384UXT4=";
     };
   };
+  winc-linux = {
+    pname = "winc-linux";
+    version = "0.4.408";
+    src = fetchurl {
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.408/Winc-0.4.408-linux-x64.AppImage";
+      sha256 = "sha256-Gr40gRRjW39OskDFDUIh3rtm10ZsHM/g/ve0Fi9aVn4=";
+    };
+  };
 }

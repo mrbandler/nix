@@ -58,6 +58,11 @@ src.github = "steenfatt/quest-releases"
 src.prefix = "v"
 fetch.url = "https://github.com/steenfatt/quest-releases/releases/download/v$ver/Quest-$ver-arm64.dmg"
 
+[winc-linux]
+src.github = "DEEIX-AI/Winc"
+src.prefix = "v"
+fetch.url = "https://github.com/DEEIX-AI/Winc/releases/download/v$ver/Winc-$ver-linux-x64.AppImage"
+
 [vvd]
 src.webpage = "https://vvd.world/download"
 src.regex = "vvd_([0-9.]+)_aarch64\\.dmg"

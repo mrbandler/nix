@@ -193,5 +193,20 @@
             "url": "https://mediacontent.vvd.world/downloads/vvd_0.1.25_aarch64.dmg"
         },
         "version": "0.1.25"
+    },
+    "winc-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Gr40gRRjW39OskDFDUIh3rtm10ZsHM/g/ve0Fi9aVn4=",
+            "type": "url",
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.408/Winc-0.4.408-linux-x64.AppImage"
+        },
+        "version": "0.4.408"
     }
 }
