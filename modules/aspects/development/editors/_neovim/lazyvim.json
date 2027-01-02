@@ -2,5 +2,7 @@
   "extras": [
     "lazyvim.plugins.extras.lang.nix"
   ],
-  "version": 7
+  "install_version": 7,
+  "news": [],
+  "version": 8
 }
