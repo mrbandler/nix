@@ -15,6 +15,7 @@
       den.aspects.gaming
       den.aspects.desktop.omniwm
       den.aspects.desktop.hammerspoon
+      den.aspects.desktop.uhk
       den.aspects.desktop.niri
       den.aspects.desktop.noctalia
       den.aspects.desktop.nautilus

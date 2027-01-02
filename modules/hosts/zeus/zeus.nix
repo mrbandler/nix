@@ -21,12 +21,9 @@ in
 
         boot.kernelPackages = pkgs.linuxPackages_latest;
 
-        hardware = {
-          amdgpu = {
-            initrd.enable = true;
-            opencl.enable = true;
-          };
-          keyboard.uhk.enable = true;
+        hardware.amdgpu = {
+          initrd.enable = true;
+          opencl.enable = true;
         };
         environment.sessionVariables = {
           LIBVA_DRIVER_NAME = "radeonsi";
@@ -89,14 +86,6 @@ in
         };
 
         home.packages = with pkgs; [
-          # the app copies its docs from the store read-only, then fails to
-          # update them; make them writable before every start
-          (uhk-agent.overrideAttrs (old: {
-            postFixup = (old.postFixup or "") + ''
-              wrapProgram $out/bin/uhk-agent \
-                --run 'chmod -R u+w "$HOME/.config/uhk-agent/smart-macro-docs" 2>/dev/null || true'
-            '';
-          }))
           ddcutil
           ddcui
           system-config-printer
