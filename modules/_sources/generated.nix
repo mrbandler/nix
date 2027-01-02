@@ -62,6 +62,14 @@
       sha256 = "sha256-itdA4uMdlrpFwl4yL9ONBtXiBBtB2Xi14dlADiXuhwI=";
     };
   };
+  quest = {
+    pname = "quest";
+    version = "0.9.0";
+    src = fetchurl {
+      url = "https://github.com/steenfatt/quest-releases/releases/download/v0.9.0/Quest-0.9.0-arm64.dmg";
+      sha256 = "sha256-gOsRyx6AGpCRwagycUZcf/XZUws8I//nGdZmN7SvsP0=";
+    };
+  };
   thymer-darwin = {
     pname = "thymer-darwin";
     version = "1.0.20";

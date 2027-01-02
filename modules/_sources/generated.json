@@ -104,6 +104,21 @@
         },
         "version": "1.4.328"
     },
+    "quest": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "quest",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-gOsRyx6AGpCRwagycUZcf/XZUws8I//nGdZmN7SvsP0=",
+            "type": "url",
+            "url": "https://github.com/steenfatt/quest-releases/releases/download/v0.9.0/Quest-0.9.0-arm64.dmg"
+        },
+        "version": "0.9.0"
+    },
     "thymer-darwin": {
         "cargoLock": null,
         "date": null,
