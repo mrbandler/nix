@@ -5,10 +5,6 @@
       url = "github:brizzbuzz/opnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    _1password-shell-plugins = {
-      url = "github:1Password/shell-plugins";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   den.aspects.security = {
@@ -39,25 +35,6 @@
         ...
       }:
       let
-        # gh is not here: op authorizes per terminal session, so every
-        # non-interactive call (agents, scripts) re-prompted. It reads an
-        # opnix-provisioned token instead, see the vcs gh aspect.
-        plugins = with pkgs; [
-          hcloud
-        ];
-        getExeName = package: lib.strings.unsafeDiscardStringContext (baseNameOf (lib.getExe package));
-        nushellPluginCommands = lib.concatMapStringsSep "\n" (
-          package:
-          let
-            exe = getExeName package;
-          in
-          ''
-            def --wrapped ${exe} [...args] {
-              op plugin run -- ${exe} ...$args
-            }
-          ''
-        ) plugins;
-
         agentSock =
           if pkgs.stdenv.hostPlatform.isDarwin then
             "\"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock\""
@@ -67,7 +44,6 @@
       {
         imports = [
           inputs.opnix.homeManagerModules.default
-          inputs._1password-shell-plugins.hmModules.default
         ];
 
         lib.opnix.mkSecret = name: reference: {
@@ -76,13 +52,9 @@
           group = if pkgs.stdenv.hostPlatform.isDarwin then "staff" else "users";
         };
 
-        programs = {
-          _1password-shell-plugins = {
-            enable = true;
-            inherit plugins;
-          };
-          nushell.extraConfig = lib.mkIf config.programs.nushell.enable nushellPluginCommands;
+        home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs._1password-cli ];
 
+        programs = {
           ssh = {
             enable = true;
             enableDefaultConfig = false;
