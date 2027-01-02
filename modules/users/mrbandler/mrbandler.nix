@@ -13,8 +13,7 @@
       den.aspects.storage
       den.aspects.creative
       den.aspects.gaming
-      den.aspects.desktop.aerospace
-      den.aspects.desktop.karabiner
+      den.aspects.desktop.omniwm
       den.aspects.desktop.niri
       den.aspects.desktop.noctalia
       den.aspects.desktop.keyd

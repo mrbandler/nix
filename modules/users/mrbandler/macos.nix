@@ -3,6 +3,7 @@ let
   finderSearchScope.currentFolder = "SCcf";
   sidebarIconSize.small = 1;
   fnKeyAction.none = 0;
+  displaysHaveSeparateSpaces = true;
 in
 {
   den.aspects.mrbandler.provides.to-hosts.darwin.system.defaults = {
@@ -55,9 +56,7 @@ in
     loginwindow.LoginwindowText = "It's about consistency and being consistent.";
 
     CustomUserPreferences = {
-      # "Displays have separate Spaces" off, as AeroSpace recommends (needs a
-      # logout to apply)
-      "com.apple.spaces"."spans-displays" = true;
+      "com.apple.spaces"."spans-displays" = !displaysHaveSeparateSpaces;
       "com.apple.finder" = {
         SidebarShowingiCloudDesktop = false;
         ShowRecentTags = false;
@@ -94,7 +93,7 @@ in
         /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
           "{enabled = 1; value = { parameters = (32, 49, 262144); type = standard; };}"
         /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \
-          "{enabled = 1; value = { parameters = (32, 49, 786432); type = standard; };}"
+          "{enabled = 0; value = { parameters = (32, 49, 786432); type = standard; };}"
       '';
 
       home.activation.finderSidebar = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

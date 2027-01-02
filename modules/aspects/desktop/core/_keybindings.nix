@@ -1,6 +1,7 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   inherit (lib) mkOption types;
+  bySystem = { darwin, linux }: if pkgs.stdenv.hostPlatform.isDarwin then darwin else linux;
   bind =
     default:
     mkOption {
@@ -10,6 +11,17 @@ let
 in
 {
   options.desktop.keybindings = {
+    modifiers = {
+      Mod = bind (bySystem {
+        darwin = "Hyper";
+        linux = "Super";
+      });
+      Mod2 = bind (bySystem {
+        darwin = "Hyper+Command";
+        linux = "Super+Alt";
+      });
+    };
+
     launcher = bind "Mod+Space";
 
     applications = {
@@ -82,6 +94,7 @@ in
         type = types.listOf types.str;
       };
       overview = bind "Mod+O";
+      menu = bind "Mod+D";
       inhibitShortcuts = bind "Mod+Escape";
     };
 

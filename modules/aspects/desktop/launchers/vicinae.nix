@@ -25,7 +25,6 @@ in
 
   den.aspects.desktop.provides.vicinae.homeManager =
     {
-      config,
       lib,
       pkgs,
       ...
@@ -33,13 +32,6 @@ in
     let
       system = pkgs.stdenv.hostPlatform.system;
 
-      vicinaeMods = {
-        Mod = "fn";
-        Mod2 = "fn+ctrl";
-      };
-      vicinaeChord =
-        bindStr:
-        lib.concatMapStringsSep "+" (p: vicinaeMods.${p} or (lib.toLower p)) (lib.splitString "+" bindStr);
       rev = "2ce22330aa8cfeb43c8fc99448173a7e8cb9e9c9";
       exts = inputs.vicinae-extensions.packages.${system} or { };
       mkExt = inputs.vicinae.lib.${system}.mkVicinaeExtension;
@@ -58,7 +50,6 @@ in
     {
       imports = [
         inputs.vicinae.homeManagerModules.default
-        ../core/_keybindings.nix
       ];
 
       programs.vicinae = {
@@ -74,11 +65,7 @@ in
         };
 
         settings = {
-          # launcher toggle from the shared keybinding contract; on Linux the
-          # compositor binds the toggle instead (Wayland has no global hotkeys)
-          keybinding = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
-            vicinaeChord config.desktop.keybindings.launcher
-          );
+          global_shortcuts.toggle = "";
 
           close_on_focus_loss = true;
           launcher_window.layer_shell.enabled = false;
