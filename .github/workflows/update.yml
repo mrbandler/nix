@@ -83,6 +83,10 @@ jobs:
             echo "All vendor apps are up to date"
             exit 0
           fi
+          # nvfetcher ignores the summary when only one app changed
+          if [ -z "$(git log -1 --format=%b)" ]; then
+            git commit --quiet --amend -m "chore(deps): update vendor apps" -m "$(git log -1 --format=%s)"
+          fi
           {
             echo "summary<<EOF"
             git log -1 --format=%b
