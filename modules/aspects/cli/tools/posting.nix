@@ -1,5 +1,5 @@
 {
-  den.aspects.cli.homeManager =
+  den.aspects.cli.provides.posting.homeManager =
     {
       config,
       lib,

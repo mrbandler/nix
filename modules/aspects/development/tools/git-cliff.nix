@@ -1,3 +1,3 @@
 {
-  den.aspects.development.homeManager.programs.git-cliff.enable = true;
+  den.aspects.development.provides.git-cliff.homeManager.programs.git-cliff.enable = true;
 }

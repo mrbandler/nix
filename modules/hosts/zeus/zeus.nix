@@ -84,7 +84,6 @@ in
 
         programs = {
           zsh.dotDir = config.home.homeDirectory;
-          firefox.configPath = ".mozilla/firefox";
           zen-browser.profiles.${config.home.username}.settings."identity.fxaccounts.account.device.name" =
             "zeus";
         };
@@ -167,7 +166,6 @@ in
           workspace "3" { open-on-output "DP-2"; }
 
           window-rule {
-            match app-id="(?i)capacities"
             match app-id="^zen"
             exclude title="Private Browsing"
             match title="^Claude$"
@@ -194,7 +192,6 @@ in
             default-column-width { proportion 1.0; }
           }
 
-          spawn-at-startup "capacities"
           spawn-at-startup "zen-beta"
           spawn-at-startup "claude-desktop"
           spawn-at-startup "whatsapp-electron"

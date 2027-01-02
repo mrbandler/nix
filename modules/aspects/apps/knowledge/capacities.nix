@@ -1,5 +1,5 @@
 {
-  den.aspects.apps = {
+  den.aspects.apps.provides.capacities = {
     homeManager =
       { lib, pkgs, ... }:
       {

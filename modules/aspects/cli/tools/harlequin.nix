@@ -1,5 +1,5 @@
 {
-  den.aspects.cli.homeManager =
+  den.aspects.cli.provides.harlequin.homeManager =
     { config, pkgs, ... }:
     let
       tomlFormat = pkgs.formats.toml { };

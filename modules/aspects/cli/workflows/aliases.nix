@@ -22,11 +22,9 @@
 
         ff = "fastfetch";
 
-        ld = "lazydocker";
         dk = "docker compose";
         dku = "docker compose up -d";
         dkd = "docker compose down";
-        kk = "k9s";
       };
 
     in

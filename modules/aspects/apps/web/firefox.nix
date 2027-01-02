@@ -1,5 +1,5 @@
 {
-  den.aspects.apps.homeManager =
+  den.aspects.apps.provides.firefox.homeManager =
     { config, ... }:
     {
       stylix.targets.firefox.profileNames = [ config.home.username ];

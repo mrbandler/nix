@@ -1,3 +1,3 @@
 {
-  den.aspects.cli.homeManager.programs.lazydocker.enable = true;
+  den.aspects.cli.provides.lazydocker.homeManager.programs.lazydocker.enable = true;
 }
