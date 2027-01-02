@@ -54,7 +54,7 @@ them, then regenerate with `nix run .#write-flake`.
 
 1. An aspect is the unit of choice, a file is the unit of organization. Folders are
    cosmetic; `provides.<name>` builds hierarchy and opt-in pieces
-   (`den.aspects.development.vcs`, `den.aspects.desktop.paneru`, `den.aspects.core.comin`).
+   (`den.aspects.development.vcs`, `den.aspects.desktop.omniwm`, `den.aspects.core.comin`).
 2. The host schema only holds facts no module declares, usually facts with several
    consumers (a gpu, a form factor). If a typed option exists, set that option; never
    mirror it into the schema.
