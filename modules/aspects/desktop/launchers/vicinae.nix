@@ -32,9 +32,6 @@
       exts = inputs.vicinae-extensions.packages.${system} or { };
       mkExt = inputs.vicinae.lib.${system}.mkVicinaeExtension;
 
-      # Upstream's installPhase hardcodes /build (Linux sandbox convention);
-      # on darwin the build dir differs and the copy glob comes up empty.
-      # ray writes to $HOME/.config/raycast/extensions — use that instead.
       mkRaycastExt =
         args:
         (inputs.vicinae.lib.${system}.mkRayCastExtension args).overrideAttrs (_o: {
@@ -105,7 +102,6 @@
         };
 
         extensions =
-          # Linux-only concepts stay with zeus
           lib.optionals pkgs.stdenv.hostPlatform.isLinux (
             with exts;
             [
@@ -118,7 +114,6 @@
           )
           ++ lib.optionals (exts ? nix) [ exts.nix ]
           ++ [
-            # Raycast extensions (cross-platform JS)
             (mkRaycastExt {
               name = "linear";
               inherit rev;
@@ -140,7 +135,6 @@
               sha256 = "sha256-27KqqcVWFbQegoWLfpRlsaUGoWrektcs8uirGaMIU4k=";
             })
 
-            # Custom extensions
             (mkExt {
               pname = "praxis";
               version = "0.1.0";

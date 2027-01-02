@@ -1,7 +1,6 @@
 {
   den.aspects.cli.homeManager =
     let
-      # Stand-ins for standard tools
       replacements = {
         cat = "bat";
         df = "duf";
@@ -11,7 +10,6 @@
       };
 
       shortcuts = {
-        # Git
         lg = "lazygit";
         gs = "git status";
         gd = "git diff";
@@ -20,13 +18,10 @@
         gcm = "git commit -m";
         ga = "git add";
 
-        # Editor
         zed = "zeditor";
 
-        # System
         ff = "fastfetch";
 
-        # Container
         ld = "lazydocker";
         dk = "docker compose";
         dku = "docker compose up -d";
@@ -38,7 +33,6 @@
     {
       programs.nushell.shellAliases = shortcuts // replacements;
 
-      # home.shellAliases reaches bash and zsh, not nushell
       home.shellAliases = shortcuts // replacements;
     };
 }

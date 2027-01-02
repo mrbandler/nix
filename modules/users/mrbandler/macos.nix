@@ -1,3 +1,9 @@
+let
+  finderView.list = "Nlsv";
+  finderSearchScope.currentFolder = "SCcf";
+  sidebarIconSize.small = 1;
+  fnKeyAction.none = 0;
+in
 {
   den.aspects.mrbandler.provides.to-hosts.darwin.system.defaults = {
     dock = {
@@ -18,19 +24,17 @@
 
       ShowPathbar = true;
       ShowStatusBar = true;
-      FXPreferredViewStyle = "Nlsv"; # list view
+      FXPreferredViewStyle = finderView.list;
       _FXSortFoldersFirst = true;
-      AppleShowAllFiles = true; # hidden files
+      AppleShowAllFiles = true;
       FXEnableExtensionChangeWarning = false;
-      FXDefaultSearchScope = "SCcf"; # search the current folder, not This Mac
+      FXDefaultSearchScope = finderSearchScope.currentFolder;
     };
 
     NSGlobalDomain = {
       NSAutomaticCapitalizationEnabled = true;
       NSAutomaticPeriodSubstitutionEnabled = true;
-      # captured: small sidebar icon size (Appearance)
-      NSTableViewDefaultSizeMode = 1;
-      # developer set: always show file extensions
+      NSTableViewDefaultSizeMode = sidebarIconSize.small;
       AppleShowAllExtensions = true;
     };
 
@@ -72,9 +76,7 @@
             "KeyboardLayout Name" = "German";
           }
         ];
-        # fn-tap is the vicinae launcher now (karabiner); 0 = fn does nothing
-        # system-side. Layout switching lives on ctrl-space instead (below).
-        AppleFnUsageType = 0;
+        AppleFnUsageType = fnKeyAction.none;
       };
     };
   };
@@ -88,9 +90,7 @@
     }:
     lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
 
-      # Layout switching on ctrl-space (fn-tap became the launcher; the
-      # launcher chord moved to fn+space, freeing ctrl-space back up).
-      home.activation.inputSourceHotkeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      home.activation.switchInputSourceWithCtrlSpace = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
           "{enabled = 1; value = { parameters = (32, 49, 262144); type = standard; };}"
         /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \

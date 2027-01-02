@@ -1,13 +1,4 @@
 #!/usr/bin/env nu
-# monitor-profiles-watcher.nu
-#
-# Watches niri's event stream. Forces sRGB while any of the given trigger
-# app_ids is open; switches to HDR when the last trigger app closes.
-#
-# `nu script.nu` and `nu -c "..."` do NOT load the user's config.nu (only
-# the interactive `nu` REPL does), so this script imports the switch module
-# explicitly. The home-manager monitor-profiles module rewrites the
-# absolute store path below at build time from a placeholder token.
 
 use @SWITCH_MODULE@ *
 

@@ -11,8 +11,6 @@
         inherit pkgs;
         devDir = config.development.devDir;
       };
-      # every identity may sign with the shared key; git needs this list to
-      # verify ssh signatures (git log --show-signature)
       allowedSigners = lib.concatMapStringsSep "\n" (email: "${email} ${vcs.signing.key}") (
         lib.unique ([ vcs.default.email ] ++ lib.mapAttrsToList (_: user: user.email) vcs.contexts)
       );
@@ -22,8 +20,6 @@
 
       xdg.configFile."git/allowed_signers".text = allowedSigners + "\n";
 
-      # git reads ~/.gitconfig before the XDG config; pointing it at ours keeps
-      # a stray legacy file from shadowing the declarative one
       home.file.".gitconfig".source =
         config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/git/config";
 
@@ -31,7 +27,6 @@
         enable = true;
 
         ignores = [
-          # OS
           ".DS_Store"
           ".AppleDouble"
           ".LSOverride"
@@ -53,7 +48,6 @@
           ".Trash-*"
           ".nfs*"
 
-          # Editors
           "*.swp"
           "*.swo"
           "[._]*.s[a-v][a-z]"
@@ -75,18 +69,15 @@
           "!.vscode/*.code-snippets"
           "*.code-workspace"
 
-          # Direnv
           ".direnv"
           ".envrc"
 
-          # Environment
           ".env"
           ".env.local"
           ".env.development.local"
           ".env.test.local"
           ".env.production.local"
 
-          # Claude Code
           "**/.claude/settings.local.json"
         ];
 

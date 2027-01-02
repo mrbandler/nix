@@ -9,7 +9,6 @@
           pkgs.gnugrep
         ];
         text = ''
-          # a literal em dash would trip this guard on its own source
           emdash=$'\xe2\x80\x94'
 
           input=$(cat)
@@ -40,7 +39,6 @@
         '';
       };
 
-      # settings ask rules override grants, so all VCS rules live here
       grants = ''grants="''${XDG_STATE_HOME:-$HOME/.local/state}/claude-grants"'';
 
       gate = pkgs.writeShellApplication {
@@ -61,7 +59,6 @@
             exit 0
           }
 
-          # ponytail: plain grep; an obfuscated command gets past it
           grep -qF claude-grants <<<"$cmd" && decide deny "grants are set by Michael's prompt only"
           at='(^|[;&(]|[^\\]\|)\s*'
           grep -Eq "''${at}git( -C \S+)? push\b.*( -f\b| --force)" <<<"$cmd" && decide deny "force push is never allowed"
@@ -163,7 +160,7 @@
         name = "mrbandler-plugin";
         paths = [
           manifest
-          ./_mrbandler # skills/
+          ./_mrbandler
         ];
       };
     in

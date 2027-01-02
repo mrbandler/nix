@@ -3,8 +3,6 @@
     { config, pkgs, ... }:
     let
       tomlFormat = pkgs.formats.toml { };
-      # harlequin resolves its config dir with platformdirs, which on macOS is
-      # ~/Library/Application Support rather than ~/.config
       configDir =
         if pkgs.stdenv.hostPlatform.isDarwin then
           "Library/Application Support/harlequin"

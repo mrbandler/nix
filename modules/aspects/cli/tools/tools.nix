@@ -1,4 +1,3 @@
-# The bag of small CLI tools that need no configuration.
 {
   den.aspects.cli.homeManager =
     { lib, pkgs, ... }:

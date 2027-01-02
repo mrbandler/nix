@@ -52,7 +52,6 @@
         };
       };
 
-      # upstream keeps the themes in per-flavour folders; posting wants a flat dir
       xdg.dataFile."posting/themes" = {
         source = pkgs.runCommand "catppuccin-posting-themes" { } ''
           mkdir -p $out

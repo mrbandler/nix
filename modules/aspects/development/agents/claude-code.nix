@@ -12,8 +12,7 @@
         command = ''[ -n "$CLAUDE_ENV_FILE" ] && ${lib.getExe config.programs.direnv.package} export bash > "$CLAUDE_ENV_FILE" || true'';
       };
 
-      # drop the colocated section: it says to use git checkout
-      jujutsuSkill = pkgs.runCommandLocal "jujutsu-skill" { } ''
+      jujutsuSkillWithoutColocatedSection = pkgs.runCommandLocal "jujutsu-skill" { } ''
         cp -r ${
           pkgs.fetchFromGitHub {
             owner = "danverbraganza";
@@ -27,7 +26,6 @@
         ! grep -q 'git checkout' $out/SKILL.md
       '';
 
-      # no license: personal use only
       llmCouncil = pkgs.fetchFromGitHub {
         owner = "aiwithremy";
         repo = "claude-skills-llm-council";
@@ -41,7 +39,6 @@
 
         mcpServers.nixos.command = lib.getExe pkgs.mcp-nixos;
 
-        # the Thymer desktop app serves this while it runs
         mcpServers.thymer = {
           type = "http";
           url = "http://127.0.0.1:13100";
@@ -51,7 +48,7 @@
 
         outputStyles.absolute = ./_claude-code/output-styles/absolute.md;
 
-        skills.jujutsu = jujutsuSkill;
+        skills.jujutsu = jujutsuSkillWithoutColocatedSection;
         skills.llm-council = llmCouncil;
 
         settings = {
@@ -66,7 +63,7 @@
           inputNeededNotifEnabled = true;
           dialogExpiry = "never";
 
-          theme = "dark-ansi"; # Stylix sets the terminal ANSI colors
+          theme = "dark-ansi";
           timeFormat = "24-hour";
           spinnerTipsEnabled = false;
           feedbackSurveyRate = 0;
@@ -98,7 +95,6 @@
             command = "bash ${./_claude-code/statusline.sh}";
           };
 
-          # bare /path here means ~/.claude; use ~/ or **/
           permissions = {
             defaultMode = "auto";
             disableBypassPermissionsMode = "disable";

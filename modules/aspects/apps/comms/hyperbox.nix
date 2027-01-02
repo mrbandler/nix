@@ -1,4 +1,3 @@
-# the flake builds for Linux only; macOS gets the vendor's cask
 { inputs, ... }:
 {
   flake-file.inputs.hyperbox = {

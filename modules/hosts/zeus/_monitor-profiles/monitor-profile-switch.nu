@@ -1,21 +1,7 @@
-# monitor-profile-switch.nu — Nushell module + CLI
-#
-# Switch the monitor between sRGB (editing) and HDR Effect (gaming) over
-# DDC/CI. Dual-use:
-#   - As a module:  use monitor-profile-switch.nu *
-#                   monitor profile switch {srgb|hdr|toggle|status|get|probe}
-#   - As a script:  nu monitor-profile-switch.nu {srgb|hdr|toggle|status|get|probe}
-#
-# Per-host consts (DISPLAY_SERIAL, VCP_FEATURE, ...) come from the sibling
-# monitor-profile-config.nu, which is Nix-generated at activation.
-
 use monitor-profile-config.nu *
 
-# CANDIDATES — feature codes scanned by `probe` for register discovery.
-# Not host-specific, lives in the static script.
 const CANDIDATES = [15 F5 F6 F7 F8 FA FD FE F4 EF FF]
 
-# --- private helpers ----------------------------------------------------------
 
 def ddc [args: list<string>] {
   mut full = ["--sn" $DISPLAY_SERIAL]
@@ -88,7 +74,6 @@ def show-usage [] {
   print "  probe    dump candidate feature values for discovery"
 }
 
-# --- exported module subcommands (for `use monitor-profile-switch.nu *`) -------
 
 export def "monitor profile switch srgb"   [] { apply-srgb }
 export def "monitor profile switch hdr"    [] { apply-hdr }
@@ -98,7 +83,6 @@ export def "monitor profile switch get"    [] { show-mode }
 export def "monitor profile switch probe"  [] { show-probe }
 export def "monitor profile switch"        [] { show-usage }
 
-# --- script entry (for `nu monitor-profile-switch.nu <subcmd>`) ---------------
 
 def main [subcmd?: string] {
   match $subcmd {

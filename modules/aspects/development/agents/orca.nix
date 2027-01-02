@@ -2,7 +2,6 @@
   den.aspects.development = {
     provides.to-hosts.darwin.homebrew = {
       taps = [ "stablyai/orca" ];
-      # the full name is necessary: plain `orca` is a Plotly tool
       casks = [
         {
           name = "stablyai/orca/orca";
@@ -11,7 +10,6 @@
       ];
     };
 
-    # replace with pkgs.orca-ide after https://github.com/NixOS/nixpkgs/pull/591444
     homeManager =
       {
         lib,

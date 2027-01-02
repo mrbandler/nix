@@ -1,5 +1,3 @@
-# GNOME's scanner, PDF and image tools have no place on macOS (Image Capture
-# and Preview cover them), so they stay with Linux.
 {
   den.aspects.apps.homeManager =
     { lib, pkgs, ... }:

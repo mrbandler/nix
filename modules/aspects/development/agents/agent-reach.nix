@@ -4,7 +4,6 @@
     let
       py = pkgs.python3Packages;
 
-      # PyPI agent-reach is another project
       agent-reach = py.buildPythonApplication rec {
         pname = "agent-reach";
         version = "1.6.1";

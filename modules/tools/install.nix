@@ -1,18 +1,8 @@
-# `nix run github:mrbandler/nix#install -- <host> [address]` installs a host
-# from scratch with nixos-anywhere: disko lays out the disk from the host's
-# disk.device, nixos-facter writes modules/hosts/<host>/facter.json, and the
-# new system boots with the opnix token and a checkout of this repo in place.
-#
-# Without an address it installs onto the machine it runs on, which must be
-# booted from a NixOS installer ISO. With one, it installs over SSH onto a
-# machine booted from the ISO, e.g. from hermes. On this repo's own ISO
-# (iso.nix) it is just `install <host>`.
 { inputs, ... }:
 {
   perSystem =
     { pkgs, system, ... }:
     let
-      # the 1Password CLI is unfree
       unfree = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
@@ -44,24 +34,15 @@
           work=$(mktemp -d)
           trap 'rm -rf "$work"' EXIT
 
-          # --- the flake, at the revision this script came from ---
-          # The clone is also the new system's ~/.dotfiles: it travels as an
-          # extra file, and nixos-facter writes the hardware report into it
-          # before the extra files are copied. A path: flake sees that report
-          # although git does not track it yet.
-
           echo "==> Fetching ${repo}"
           clone="$work/clone"
           git clone --quiet ${repo} "$clone"
-          # empty when the script was built from uncommitted changes
           rev="${rev}"
           if [ -n "$rev" ]; then
             git -C "$clone" checkout --quiet "$rev"
           else
             echo "warning: not run from a clean revision, installing the default branch" >&2
           fi
-          # what the install generates gets committed from the new system,
-          # where commits can be signed and pushed over SSH
           git -C "$clone" switch --quiet -c "install-$host"
           git -C "$clone" remote set-url origin git@github.com:mrbandler/nix.git
           flake="path:$clone"
@@ -74,8 +55,6 @@
           user=$(nix eval --raw "$flake#nixosConfigurations.$host.config.home-manager.users" \
             --apply 'users: builtins.head (builtins.attrNames users)')
           device=$(nix eval --json "$flake#nixosConfigurations.$host.config.disk.device" | jq -r '. // empty')
-
-          # --- SSH access to the target ---
 
           key="$work/id_ed25519"
           ssh-keygen -q -t ed25519 -N "" -f "$key"
@@ -93,16 +72,12 @@
             echo "==> Authorizing a one-off key on root@$address (enter the root password set on the ISO)"
             ssh-copy-id -i "$key.pub" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "root@$address"
           fi
-          # the commands are built here on purpose, with this side's values
           # shellcheck disable=SC2029
           target() { ssh "''${ssh_opts[@]}" "root@$address" "$@"; }
-
-          # --- the disk ---
 
           if [ -z "$device" ]; then
             echo
             echo "==> Disks on $address:"
-            # runs on the target, so it expands there
             # shellcheck disable=SC2016
             mapfile -t disks < <(target 'for d in /dev/disk/by-id/*; do
               case $d in *-part*|*/wwn-*|*/nvme-eui.*) continue ;; esac
@@ -121,7 +96,6 @@
               echo "Aborted." >&2
               exit 1
             fi
-            # commit it with the hardware report after the first boot
             printf '{\n  den.aspects.%s.nixos.disk.device = "%s";\n}\n' "$host" "$device" \
               > "$clone/modules/hosts/$host/disk.nix"
           fi
@@ -137,11 +111,8 @@
             exit 1
           fi
 
-          # --- the opnix token ---
-
           echo "==> Reading the opnix token from 1Password"
           if ! token=$(op read "op://Nix/Opnix Service Account/credential" 2>/dev/null); then
-            # no desktop app to ask (the ISO): a one-time full sign-in
             eval "$(op account add --signin)"
             token=$(op read "op://Nix/Opnix Service Account/credential")
           fi
@@ -154,8 +125,6 @@
           printf '%s' "$token" > "$home/.config/opnix/token"
           chmod 600 "$home/.config/opnix/token"
           unset token
-
-          # --- install ---
 
           report="modules/hosts/$host/facter.json"
           nixos-anywhere \

@@ -1,7 +1,7 @@
 {
   den.aspects.development.homeManager.programs.helix = {
     enable = true;
-    defaultEditor = false; # $EDITOR is set by the env file
+    defaultEditor = false;
 
     settings.editor = {
       line-number = "relative";

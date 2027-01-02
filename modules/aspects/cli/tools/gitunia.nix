@@ -1,4 +1,3 @@
-# on trial next to lazygit; not in nixpkgs
 {
   den.aspects.cli.homeManager =
     {
@@ -16,7 +15,6 @@
         pname = "gitunia";
         inherit (source) version src;
         nativeBuildInputs = lib.optionals isLinux [ pkgs.autoPatchelfHook ];
-        # .NET loads OpenSSL at run time, so the linker does not list it
         runtimeDependencies = lib.optionals isLinux [ (lib.getLib pkgs.openssl) ];
         dontStrip = true;
         installPhase = ''

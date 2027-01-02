@@ -1,6 +1,3 @@
-# The official Capacities web extension. Not in the NUR firefox-addons set, so
-# it is pinned to the AMO release here; bump version, url and sha256 together
-# from https://addons.mozilla.org/api/v5/addons/addon/capacities-web-extension/
 { lib, buildFirefoxXpiAddon }:
 buildFirefoxXpiAddon {
   pname = "capacities-web-extension";

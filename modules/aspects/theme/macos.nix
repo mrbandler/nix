@@ -1,4 +1,3 @@
-# macOS-side cosmetics. The parts of the theme stylix cannot reach on darwin.
 {
   den.aspects.theme = {
     provides.to-hosts.darwin.system.defaults = {
@@ -17,8 +16,6 @@
         ...
       }:
       lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-        # Linux toolkits: their targets would only litter ~/.gtkrc-2.0,
-        # ~/.themes and ~/.Xresources here
         stylix.targets = {
           gtk.enable = false;
           x11.enable = false;

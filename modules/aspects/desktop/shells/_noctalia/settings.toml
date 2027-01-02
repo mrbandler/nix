@@ -1,6 +1,3 @@
-# Set up in Noctalia's Settings UI and copied from
-# ~/.local/state/noctalia/settings.toml. Host-specific values (outputs,
-# location, DDC) live in the host file.
 config_version = 14
 
 [bar]

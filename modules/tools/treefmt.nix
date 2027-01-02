@@ -14,7 +14,6 @@
       deadnix.enable = true;
       actionlint.enable = true;
     };
-    # generated files, kept verbatim
     settings.global.excludes = [
       "**/_hardware-configuration.nix"
       "modules/_sources/*"

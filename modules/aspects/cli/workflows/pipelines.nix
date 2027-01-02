@@ -9,8 +9,6 @@
     let
       isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 
-      # The listening-socket listing differs per platform: `lsof` on macOS,
-      # `ss` on Linux. Both end up as the same table.
       nushellPorts =
         if isDarwin then
           ''
@@ -73,7 +71,6 @@
       bashPorts =
         if isDarwin then
           ''
-            # ports - Show listening ports with process info
             ports() {
               if [ -n "$1" ]; then
                 lsof -iTCP -sTCP:LISTEN -P -n | awk -v port="$1" 'NR>1 { n=split($9, a, ":"); if (a[n] == port) print }'
@@ -84,7 +81,6 @@
           ''
         else
           ''
-            # ports - Show listening ports with process info
             ports() {
               if [ -n "$1" ]; then
                 ss -tlnp | awk -v port="$1" 'NR>1 { split($4, a, ":"); p=a[length(a)]; if (p == port) print }'
@@ -96,13 +92,10 @@
 
       posixCommands = ''
         ${bashPorts}
-        # ed - Open $EDITOR
         ed() { "''${EDITOR:-vi}" "$@"; }
 
-        # find - Browse files with tv and bat syntax-highlighted preview
         find() { tv files ''${1:+"$1"} -p "bat --color=always --style=plain {}"; }
 
-        # search - Search file contents with ripgrep via tv
         search() { tv ripgrep ''${1:+"$1"}; }
       '';
 

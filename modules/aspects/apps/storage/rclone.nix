@@ -1,6 +1,3 @@
-# Google Drive and Proton Drive as rclone FUSE mounts on Linux (macOS uses the
-# vendor apps). rclone.conf is written from the opnix secrets right before
-# each mount starts, so no credential lands in the store.
 {
   den.aspects.storage.homeManager =
     {
@@ -25,7 +22,6 @@
           printf 'client_secret = %s\n' "$(cat ${secrets.googleDriveClientSecret})"
           printf 'token = %s\n\n' "$(cat ${secrets.googleDriveToken})"
 
-          # rclone only accepts an obscured password in its config
           printf '[pdrive]\ntype = protondrive\n'
           printf 'username = %s\n' "$(cat ${secrets.protonDriveUsername})"
           printf 'password = %s\n' "$(${rclone} obscure "$(cat ${secrets.protonDrivePassword})")"
@@ -73,7 +69,6 @@
         rclone-pdrive = mount "Proton Drive" "pdrive" "${drives}/p";
       };
 
-      # Nautilus sidebar entries
       gtk.gtk3.bookmarks = [
         "file://${drives}/g Google Drive"
         "file://${drives}/p Proton Drive"

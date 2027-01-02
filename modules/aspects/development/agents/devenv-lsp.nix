@@ -7,7 +7,6 @@
       ...
     }:
     let
-      # Godot serves LSP over TCP; this bridges it to stdio
       gdscriptBridge = pkgs.fetchFromGitHub {
         owner = "twaananen";
         repo = "claude-code-gdscript";

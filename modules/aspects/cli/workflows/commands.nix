@@ -1,5 +1,3 @@
-# nx: the Nix management commands. Inputs move through the CI pull requests,
-# so "update" means pulling main, never a local `nix flake update`.
 {
   den.aspects.cli.homeManager =
     {
@@ -10,20 +8,13 @@
     }:
     let
       flakeDir = config.programs.nh.flake;
-      # fast-forwards when there is nothing local; local commits are rebased
-      # onto main and uncommitted changes are stashed around the pull
       pull = "git -C ${flakeDir} pull --rebase --autostash";
       isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
       nh = "nh ${if isDarwin then "darwin" else "os"}";
-      # nh has no rollback for nix-darwin, darwin-rebuild does
       rollback = if isDarwin then "sudo darwin-rebuild --rollback" else "nh os rollback";
-      # casks upgrade on demand rather than on activation or with every
-      # upgrade: catching up is slow, and here the output and any sudo prompt
-      # are visible. The Brewfile carries the per-cask greedy flags.
       brewUpgrade = "brew bundle --file=/etc/homebrew/Brewfile";
 
       nushellCommands = ''
-        # nx - Nix management commands
 
         def "nx rebuild" [] { ${nh} switch }
         def "nx rb" [] { nx rebuild }
@@ -70,7 +61,6 @@
         def "nx repl" [] { cd ${flakeDir}; nix repl . }
         def "nx rp" [] { nx repl }
 
-        # nx top-level shortcuts
         def nxr [] { nx rebuild }
         def nxb [] { nx build }
         def nxc [] { nx check }
@@ -81,7 +71,6 @@
       '';
 
       bashCommands = ''
-        # nx - Nix management commands
         nx() {
           local cmd="$1"
           shift 2>/dev/null
@@ -111,7 +100,6 @@
           esac
         }
 
-        # nx top-level shortcuts
         alias nxr='nx rebuild'
         alias nxb='nx build'
         alias nxc='nx check'
@@ -123,7 +111,6 @@
     {
       programs.nushell.extraConfig = lib.mkIf config.programs.nushell.enable nushellCommands;
       programs.bash.initExtra = lib.mkIf config.programs.bash.enable bashCommands;
-      # the bash definitions are plain POSIX-ish and run unchanged in zsh
       programs.zsh.initContent = lib.mkIf config.programs.zsh.enable bashCommands;
     };
 }

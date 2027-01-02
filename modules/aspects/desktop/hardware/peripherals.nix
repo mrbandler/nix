@@ -17,7 +17,6 @@
           };
         };
 
-        # DDC/CI for monitor brightness and profiles
         i2c.enable = true;
 
         logitech.wireless.enable = true;

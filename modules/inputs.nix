@@ -1,5 +1,3 @@
-# Shared inputs, everything not owned by a single aspect.
-# Aspect-specific inputs are declared in the aspect file using them.
 {
   flake-file.inputs = {
     den.url = "github:denful/den";

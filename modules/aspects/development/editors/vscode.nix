@@ -5,7 +5,6 @@
       {
         programs.vscode = {
           enable = true;
-          # vendor-signed app: the cask keeps Gatekeeper happy on macOS
           package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
         };
       };

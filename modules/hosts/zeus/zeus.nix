@@ -1,7 +1,9 @@
-# Desktop PC: AMD CPU and GPU, LG 38GN950 (DP-1) above a 1080p screen (DP-2).
-# Dual-boots Windows from the firmware boot menu until the next install with
-# the install tool, which gives the whole disk to disko.
 { den, ... }:
+let
+  firstInstalledRelease = "25.11";
+  installToolWroteHardwareReport = builtins.pathExists ./facter.json;
+  handInstalledHardware = ./_hardware-configuration.nix;
+in
 {
   den.hosts.x86_64-linux.zeus.users.mrbandler = { };
 
@@ -11,12 +13,9 @@
     nixos =
       { lib, pkgs, ... }:
       {
-        # the hand-made install's hardware file, until the install tool writes
-        # facter.json and disko takes over the disk
-        imports = lib.optional (!builtins.pathExists ./facter.json) ./_hardware-configuration.nix;
+        imports = lib.optional (!installToolWroteHardwareReport) handInstalledHardware;
 
-        # installed at 25.11; stateful services follow it, never bump blindly
-        system.stateVersion = "25.11";
+        system.stateVersion = firstInstalledRelease;
 
         networking.hostName = "zeus";
 
@@ -64,14 +63,11 @@
           "libvirtd"
         ];
 
-        # `nixos-rebuild build-vm` only; the real system is untouched. The
-        # VM starts with a fresh disk, so it needs its own login.
         virtualisation.vmVariant = {
           users.users.mrbandler.initialPassword = "password";
           virtualisation = {
             memorySize = 8192;
             cores = 4;
-            # niri needs OpenGL; the default VGA has none
             qemu.options = [
               "-vga none"
               "-device virtio-vga-gl"
@@ -84,9 +80,7 @@
     provides.to-users.homeManager =
       { config, pkgs, ... }:
       {
-        # installed at 25.11: keep the paths that release used, where the
-        # existing profile data lives
-        home.stateVersion = "25.11";
+        home.stateVersion = firstInstalledRelease;
 
         programs = {
           zsh.dotDir = config.home.homeDirectory;
@@ -109,7 +103,6 @@
           system-config-printer
         ];
 
-        # output- and place-specific parts of the Noctalia setup
         programs.noctalia.settings =
           let
             loginBox = output: cx: cy: width: height: {

@@ -12,7 +12,6 @@
         enableNushellIntegration = true;
         presets = [ "nerd-font-symbols" ];
         settings = {
-          # vcs right after the directory, where the git modules sit by default
           format = "$shell$directory\${custom.vcs}$all$character";
           os.disabled = true;
           shell = {
@@ -23,8 +22,6 @@
             nu_indicator = "[nu](bold italic green)";
           };
 
-          # jj-starship shows jj state in jj repos and git state elsewhere, so it
-          # replaces the git modules, which only see a detached HEAD under jj
           custom.vcs = {
             when = "${jj-starship} detect";
             command = jj-starship;

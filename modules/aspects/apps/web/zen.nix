@@ -29,9 +29,6 @@
     {
       imports = [ inputs.zen-browser.homeModules.beta ];
 
-      # Linux: pin launches to the declared profile
-      # (github.com/0xc000022070/zen-browser-flake/issues/179) and make Zen
-      # the default browser
       home.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux { MOZ_LEGACY_PROFILES = "1"; };
 
       xdg = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
@@ -92,7 +89,6 @@
       stylix.targets.zen-browser.profileNames = [ profile ];
 
       home.activation = {
-        # Zen Beta ignores XDG on Linux and recreates ~/.zen on every launch
         cleanZenLegacyDir = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
           lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             rm -rf "$HOME/.zen"
@@ -165,8 +161,6 @@
             Fingerprinting = true;
           };
 
-          # vidIQ releases about weekly, too often to pin, so Zen installs it
-          # from AMO and keeps it updated itself
           ExtensionSettings."firefox@vid.io" = {
             installation_mode = "force_installed";
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/vidiq-vision-youtube/latest.xpi";
@@ -184,9 +178,7 @@
             darkreader
             grammarly
             wikiwand-wikipedia-modernized
-            # not in NUR: pinned AMO release under _extensions/
             (pkgs.callPackage ./_extensions/capacities.nix { inherit buildFirefoxXpiAddon; })
-            # vidIQ is installed through policies.ExtensionSettings instead
           ];
 
           search = {
@@ -194,19 +186,17 @@
             default = "ddg";
           };
 
-          # Zen Mods (by UUID from theme store)
-          mods = [
-            "f7c71d9a-bce2-420f-ae44-a64bd92975ab" # Better Unloaded Tabs
-            "906c6915-5677-48ff-9bfc-096a02a72379" # Floating Status Bar
-            "79dde383-4fe7-404a-a8e6-9be440022542" # Tidy Popup
-            "378ba8b9-cd36-45f5-88df-595df5288795" # Add new tab urlbar icon
-            "ae7868dc-1fa1-469e-8b89-a5edf7ab1f24" # Load Bar
-            "58649066-2b6f-4a5b-af6d-c3d21d16fc00" # Private Mode Highlighting
-            "ad97bb70-0066-4e42-9b5f-173a5e42c6fc" # SuperPins
-            "f4866f39-cfd6-4498-ab92-54213b8279dc" # Animations Plus
-          ];
+          mods = lib.attrValues {
+            betterUnloadedTabs = "f7c71d9a-bce2-420f-ae44-a64bd92975ab";
+            floatingStatusBar = "906c6915-5677-48ff-9bfc-096a02a72379";
+            tidyPopup = "79dde383-4fe7-404a-a8e6-9be440022542";
+            newTabUrlbarIcon = "378ba8b9-cd36-45f5-88df-595df5288795";
+            loadBar = "ae7868dc-1fa1-469e-8b89-a5edf7ab1f24";
+            privateModeHighlighting = "58649066-2b6f-4a5b-af6d-c3d21d16fc00";
+            superPins = "ad97bb70-0066-4e42-9b5f-173a5e42c6fc";
+            animationsPlus = "f4866f39-cfd6-4498-ab92-54213b8279dc";
+          };
 
-          # Workspaces
           spacesForce = true;
           spaces = {
             "Live" = {
@@ -253,7 +243,6 @@
             };
           };
 
-          # Containers
           containers = {
             "Smoking Squid" = {
               id = 2;
@@ -274,12 +263,10 @@
           containersForce = true;
 
           settings = {
-            # Extensions
             "extensions.autoDisableScopes" = 0;
             "extensions.enabledScopes" = 15;
             "extensions.allowPrivateBrowsingByDefault" = true;
 
-            # Skip first-run onboarding (prevents Zen from wiping session data)
             "zen.welcomeScreen.enabled" = false;
             "zen.welcomeScreen.seen" = true;
             "browser.startup.homepage_override.mstone" = "ignore";
@@ -288,7 +275,6 @@
             "startup.homepage_welcome_url.additional" = "";
             "trailhead.firstrun.didSeeAboutWelcome" = true;
 
-            # Privacy
             "privacy.donottrackheader.enabled" = true;
             "privacy.globalprivacycontrol.was_ever_enabled" = true;
             "privacy.clearOnShutdown_v2.formdata" = true;
@@ -297,7 +283,6 @@
             "network.http.speculative-parallel-limit" = 0;
             "network.prefetch-next" = false;
 
-            # General
             "general.autoScroll" = true;
             "browser.ml.linkPreview.enabled" = true;
             "browser.warnOnQuitShortcut" = false;
@@ -305,24 +290,16 @@
             "dom.disable_open_during_load" = false;
             "browser.translations.neverTranslateLanguages" = "en,de";
 
-            # Media
             "media.hardwaremediakeys.enabled" = false;
             "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = false;
 
-            # Sync
             "services.sync.declinedEngines" = "passwords,creditcards,addresses";
             "services.sync.engine.passwords" = false;
             "services.sync.engine.workspaces" = true;
 
-            # Toolbar, pins uBlock, DarkReader and 1Password icons to the
-            # nav-bar (upper right). NOTE: this declares the whole toolbar
-            # layout, so manual drag-customizations revert on restart. To adopt
-            # new manual changes: grep browser.uiCustomization.state prefs.js
-            # and paste the updated blob here.
             "browser.uiCustomization.state" =
               ''{"placements":{"widget-overflow-fixed-list":[],"unified-extensions-area":[],"nav-bar":["back-button","forward-button","stop-reload-button","customizableui-special-spring1","vertical-spacer","urlbar-container","customizableui-special-spring2","ublock0_raymondhill_net-browser-action","addon_darkreader_org-browser-action","team_capacities_io-browser-action","_d634138d-c276-4fc8-924b-40a0ea21d284_-browser-action","unified-extensions-button"],"TabsToolbar":["tabbrowser-tabs"],"vertical-tabs":[],"PersonalToolbar":["personal-bookmarks"],"zen-sidebar-top-buttons":["zen-toggle-compact-mode"],"zen-sidebar-foot-buttons":["downloads-button","zen-workspaces-button","zen-create-new-button"]},"seen":["_d634138d-c276-4fc8-924b-40a0ea21d284_-browser-action","team_capacities_io-browser-action","addon_darkreader_org-browser-action","ublock0_raymondhill_net-browser-action","developer-button","screenshot-button"],"dirtyAreaCache":["unified-extensions-area","nav-bar","vertical-tabs","zen-sidebar-foot-buttons","TabsToolbar","PersonalToolbar","zen-sidebar-top-buttons"],"currentVersion":24,"newElementCount":2}'';
 
-            # Zen UI
             "zen.theme.hide-unified-extensions-button" = true;
             "zen.urlbar.behavior" = "float";
             "zen.glance.activation-method" = "ctrl";
@@ -337,7 +314,6 @@
             "zen.workspaces.indicator-name-center" = false;
             "zen.workspaces.show-workspace-indicator" = true;
 
-            # Mod preferences
             "mod.cleanedurlbar.customcolor" = "hsl(0 0 10)";
             "mod.cleanedurlbar.customselectcolor" = "rgba(80, 80, 250, 0.75)";
             "mod.cleanedurlbar.customselectfontcolor" = "rgba(255,255,255,1)";
@@ -349,7 +325,6 @@
             "theme.better-active-tab.on-right" = false;
             "theme.better_uniextbtn.default" = "Default";
 
-            # Essentials/Pins mod settings
             "uc.essentials.auto-grow" = false;
             "uc.essentials.gap" = "Normal";
             "uc.essentials.same-height" = false;

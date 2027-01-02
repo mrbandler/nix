@@ -11,11 +11,11 @@
         inherit pkgs;
         devDir = config.development.devDir;
       };
+      leaveLocalCommitsUnsigned = "drop";
     in
     {
       imports = [ ../core/_devdir.nix ];
 
-      # the delta pager and diff formatter come from programs.delta
       programs.jujutsu = {
         enable = true;
         settings = {
@@ -25,10 +25,10 @@
             backend = "ssh";
             inherit (vcs.signing) key;
             backends.ssh.program = vcs.signing.program;
-            behavior = "drop"; # local commits stay unsigned, so 1Password isn't asked on every snapshot
+            behavior = leaveLocalCommitsUnsigned;
           };
 
-          git.sign-on-push = true; # sign at the push instead
+          git.sign-on-push = true;
 
           "--scope" = lib.mapAttrsToList (path: user: {
             "--when".repositories = [ path ];

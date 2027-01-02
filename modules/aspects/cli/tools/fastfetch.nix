@@ -71,7 +71,6 @@
               key = "  Term";
             }
           ]
-          # macOS has no window manager worth naming
           ++ lib.optional (!isDarwin) {
             type = "wm";
             key = "  WM";

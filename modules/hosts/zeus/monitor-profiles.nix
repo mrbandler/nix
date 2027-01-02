@@ -1,7 +1,3 @@
-# The LG 38GN950 switches between sRGB (editing) and HDR Effect (gaming) over
-# DDC/CI: `monitor profile switch ...` in nushell, plus a watcher that holds
-# sRGB while a colour-critical app is open. Values found with `ddcutil detect`
-# and an OSD-diff feature scan.
 {
   den.aspects.zeus.provides.to-users.homeManager =
     {
@@ -11,8 +7,6 @@
       ...
     }:
     let
-      # niri app-ids; unverified since the old config, check with
-      # `niri msg windows` while the apps are open
       triggerApps = [
         "Blender"
         "rapidraw"

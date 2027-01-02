@@ -1,8 +1,3 @@
-# The one disk layout every NixOS host shares, applied by disko when the host
-# sets disk.device: an EFI partition and a btrfs partition with subvolumes.
-# `/` sits on its own subvolume and /persist exists from the start, so wiping
-# `/` at boot (system-level impermanence) can be turned on later without a
-# reinstall. Hosts without disk.device keep their hand-made partitioning.
 { inputs, lib, ... }:
 {
   flake-file.inputs.disko = {
@@ -10,8 +5,6 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  # the hardware report the install writes to modules/hosts/<host>/facter.json
-  # replaces a generated hardware-configuration.nix
   den.aspects.core.includes = [
     (
       { host, ... }:
@@ -74,7 +67,6 @@
                       mountpoint = "/home";
                       inherit mountOptions;
                     };
-                    # snapper keeps the /home snapshots in here
                     "/home/.snapshots" = { };
                     "/nix" = {
                       mountpoint = "/nix";

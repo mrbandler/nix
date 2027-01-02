@@ -53,7 +53,6 @@ in
       consumeFromRight = bind "Mod+BracketRight";
       expelToLeft = bind "Mod2+BracketLeft";
       expelToRight = bind "Mod2+BracketRight";
-      # prefixes generate <prefix>+1..9 binds
       focusWorkspacePrefix = bind "Mod";
       moveToWorkspacePrefix = bind "Mod2";
     };

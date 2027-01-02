@@ -1,7 +1,3 @@
-# `nix build .#iso` (on x86_64-linux): the NixOS installer with flakes on and
-# the install tool built in, so installing is `install <host>` on the stick.
-# Root accepts the 1Password SSH key, so `install <host> <address>` from
-# another machine needs no password on the stick either.
 { inputs, lib, ... }:
 {
   perSystem =

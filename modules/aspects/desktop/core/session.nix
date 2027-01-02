@@ -1,5 +1,3 @@
-# The Wayland session plumbing a Linux desktop host needs regardless of the
-# compositor: graphics, portals, polkit, fonts, file-manager services.
 {
   den.aspects.desktop.nixos =
     { pkgs, ... }:

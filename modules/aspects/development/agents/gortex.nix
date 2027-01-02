@@ -1,4 +1,3 @@
-# never run gortex install or init: they overwrite settings.json
 {
   den.aspects.development.homeManager =
     {

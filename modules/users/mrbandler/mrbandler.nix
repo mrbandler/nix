@@ -13,7 +13,6 @@
       den.aspects.storage
       den.aspects.creative
       den.aspects.gaming
-      # each desktop piece applies on its own platform only
       den.aspects.desktop.aerospace
       den.aspects.desktop.karabiner
       den.aspects.desktop.niri
@@ -29,7 +28,6 @@
         development.devDir = "${config.home.homeDirectory}/Develop";
       };
 
-    # account picture for the greeter (read through AccountsService)
     provides.to-hosts.nixos.system.activationScripts.userIcon = ''
       mkdir -p /var/lib/AccountsService/icons /var/lib/AccountsService/users
       cp ${./_profiles/mrbandler.png} /var/lib/AccountsService/icons/mrbandler
@@ -47,15 +45,8 @@
           caskArgs.appdir = "~/Applications";
         };
 
-        # upgrades run from `nx upgrade`, not on activation, where they stall
-        # every rebuild with hidden output; a stable path to the generated
-        # Brewfile lets `brew bundle` honour the per-cask greedy flags
         environment.etc."homebrew/Brewfile".text = config.homebrew.brewfile;
 
-        # macOS account picture (from the old repo's nix/profiles/). The login
-        # window reads the Picture path attribute; System Settings reads the
-        # binary JPEGPhoto attribute, which dscl cannot write — dsimport with an
-        # externalbinary record can (scriptingosx.com/2018/10/changing-a-users-login-picture).
         system.activationScripts.postActivation.text = lib.mkAfter ''
           dscl . -delete /Users/mrbandler JPEGPhoto 2>/dev/null || true
           dscl . -delete /Users/mrbandler Picture 2>/dev/null || true

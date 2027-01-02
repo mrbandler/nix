@@ -1,4 +1,3 @@
-# no cask and not in nixpkgs: package the vendor builds
 {
   den.aspects.apps.homeManager =
     {
@@ -24,7 +23,6 @@
         inherit version src meta;
         nativeBuildInputs = [ pkgs._7zz ];
         sourceRoot = ".";
-        # any change to the bundle breaks the vendor signature
         dontFixup = true;
         installPhase = ''
           mkdir -p $out/Applications
@@ -49,7 +47,6 @@
           '';
         };
 
-      # the source on GitHub is older than this release
       cli = pkgs.stdenvNoCC.mkDerivation {
         pname = "thymercli";
         inherit (cliSource) version src;

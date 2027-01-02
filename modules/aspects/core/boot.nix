@@ -6,7 +6,6 @@
         systemd-boot = {
           enable = true;
           editor = false;
-          # room for a known-good generation while a new config is tried
           configurationLimit = 20;
         };
         timeout = 3;
@@ -18,7 +17,6 @@
       };
     };
 
-    # large builds would fill the tmpfs /tmp
     systemd.services.nix-daemon.environment.TMPDIR = "/var/tmp";
 
     zramSwap = {

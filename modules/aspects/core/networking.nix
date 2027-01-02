@@ -11,8 +11,6 @@
     {
       inherit nameservers;
 
-      # NetworkManager runs DHCP itself; this only turns off the scripted
-      # dhcpcd that nixos-generate-config enables by default
       useDHCP = false;
 
       networkmanager = {

@@ -3,20 +3,18 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        # Language servers
-        nil # Nix
-        bash-language-server # Bash
-        taplo # TOML
-        yaml-language-server # YAML
-        vscode-langservers-extracted # HTML, CSS, JSON
-        marksman # Markdown
-        lemminx # XML
-        dockerfile-language-server # Dockerfiles
-        docker-compose-language-service # Docker Compose
+        nil
+        bash-language-server
+        taplo
+        yaml-language-server
+        vscode-langservers-extracted
+        marksman
+        lemminx
+        dockerfile-language-server
+        docker-compose-language-service
 
-        # Formatters
-        nixfmt # Nix
-        prettierd # Web (HTML, CSS, JS, JSON, YAML, MD)
+        nixfmt
+        prettierd
       ];
     };
 }

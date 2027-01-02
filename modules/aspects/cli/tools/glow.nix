@@ -3,8 +3,6 @@
     { config, pkgs, ... }:
     let
       yamlFormat = pkgs.formats.yaml { };
-      # glow reads its platform config dir (go-app-paths), which on macOS is
-      # ~/Library/Preferences rather than ~/.config
       configDir =
         if pkgs.stdenv.hostPlatform.isDarwin then
           "Library/Preferences/glow"

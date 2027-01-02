@@ -1,14 +1,9 @@
-# niri from nixpkgs; its config.kdl is generated here from the shared
-# keybinding contract (Mod = Super, Mod2 = Super+Alt) and checked with
-# `niri validate` at build time. Hosts add outputs, workspaces, window rules
-# and startup programs through desktop.niri.extraConfig.
 {
   den.aspects.desktop.provides.niri = {
     provides.to-hosts.nixos =
       { pkgs, ... }:
       {
         programs.niri.enable = true;
-        # niri spawns it on demand for X11 clients
         environment.systemPackages = [ pkgs.xwayland-satellite ];
       };
 
@@ -30,7 +25,6 @@
         };
         key = bindStr: lib.concatMapStringsSep "+" (p: mods.${p} or p) (lib.splitString "+" bindStr);
 
-        # bind "Mod+H" "focus-column-left" -> "Super+H" { focus-column-left; }
         bindWith =
           props: bindStr: action:
           ''"${key bindStr}" ${props}{ ${action}; }'';
@@ -50,8 +44,6 @@
         tuios = lib.getExe pkgs.tuios;
         zen = "${config.home.profileDirectory}/bin/zen-beta";
 
-        # the scratch terminal is closed and respawned; its tuios session
-        # keeps the state in between
         scratchTerminal = pkgs.writeShellScript "toggle-scratch-terminal" ''
           id=$(niri msg --json windows | ${lib.getExe pkgs.jq} -r '.[] | select(.app_id == "dev.mrbandler.scratch-terminal") | .id' | head -n1)
           if [ -n "$id" ]; then
@@ -266,7 +258,6 @@
             open-floating true
           }
 
-          // noctalia's settings window
           window-rule {
             match app-id="dev.noctalia.Noctalia"
             open-floating true

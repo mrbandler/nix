@@ -1,6 +1,3 @@
-# Opt-in, included by the user. Linux gets Steam, launchers and emulators with
-# the system tweaks they rely on; macOS only the Steam and itch casks, Game
-# Mode and controller support are built in there.
 {
   den.aspects.gaming = {
     provides.to-hosts.nixos =
@@ -31,7 +28,6 @@
           xpadneo.enable = true;
         };
 
-        # Wine/Proton's NT sync primitives; many games need the larger map count
         boot.kernelModules = [ "ntsync" ];
         boot.kernel.sysctl."vm.max_map_count" = 2147483642;
       };
@@ -56,8 +52,6 @@
 
         programs.lutris.enable = true;
 
-        # off until toggled with Pause; Steam injects it via MANGOHUD. Defaults
-        # only, stylix themes the font and colours.
         programs.mangohud = {
           enable = true;
           settings = lib.mapAttrs (_: lib.mkDefault) {
