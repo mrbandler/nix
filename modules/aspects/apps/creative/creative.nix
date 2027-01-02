@@ -34,8 +34,6 @@
             inkscape
 
             reaper
-
-            unityhub
           ];
       };
 
@@ -49,7 +47,6 @@
       "krita"
       "inkscape"
       "reaper"
-      "unity-hub"
     ];
   };
 }
