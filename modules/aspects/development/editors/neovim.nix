@@ -13,6 +13,8 @@
         extraPackages = with pkgs; [
           gcc
           gnumake
+          statix
+          tree-sitter
         ];
       };
 
