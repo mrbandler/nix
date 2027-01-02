@@ -14,6 +14,7 @@
       den.aspects.creative
       den.aspects.gaming
       den.aspects.desktop.omniwm
+      den.aspects.desktop.hammerspoon
       den.aspects.desktop.niri
       den.aspects.desktop.noctalia
       den.aspects.desktop.keyd
