@@ -18,12 +18,8 @@
         kb = config.desktop.keybindings;
         colors = config.lib.stylix.colors.withHashtag;
 
-        # "Mod2+H" -> "Super+Alt+H"
-        mods = {
-          Mod = "Super";
-          Mod2 = "Super+Alt";
-        };
-        key = bindStr: lib.concatMapStringsSep "+" (p: mods.${p} or p) (lib.splitString "+" bindStr);
+        key =
+          bindStr: lib.concatMapStringsSep "+" (p: kb.modifiers.${p} or p) (lib.splitString "+" bindStr);
 
         bindWith =
           props: bindStr: action:
@@ -59,14 +55,10 @@
         app = kb.applications;
 
         binds = [
-          # tapping Super alone sends F13 (keyd), which XKB names XF86Tools
-          "XF86Tools { ${
-            spawn [
-              "vicinae"
-              "toggle"
-            ]
-          }; }"
-
+          (bind kb.launcher (spawn [
+            "vicinae"
+            "toggle"
+          ]))
           (bind app.terminal (spawn [ ghostty ]))
           (bind app.scratchTerminal (spawn [ "${scratchTerminal}" ]))
           (bind app.fileManager (spawn [ "nautilus" ]))
@@ -197,7 +189,7 @@
             keyboard {
               xkb {
                 layout "us,de"
-                options "grp:win_space_toggle"
+                options "grp:ctrl_space_toggle,caps:super"
               }
               repeat-delay 600
               repeat-rate 25

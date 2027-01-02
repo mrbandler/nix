@@ -17,7 +17,6 @@
       den.aspects.desktop.hammerspoon
       den.aspects.desktop.niri
       den.aspects.desktop.noctalia
-      den.aspects.desktop.keyd
       den.aspects.desktop.nautilus
       den.aspects.desktop.vicinae
     ];
