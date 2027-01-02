@@ -11,7 +11,12 @@
           hide_env_diff = true;
           load_dotenv = true;
           warn_timeout = "10s";
-          whitelist.prefix = [ config.development.devDir ];
+          whitelist.prefix = map (name: "${config.development.devDir}/${name}/") [
+            "mrbandler"
+            "ss"
+            "la"
+            "curriculum"
+          ];
         };
       };
     };
