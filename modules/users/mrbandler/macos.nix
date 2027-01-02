@@ -1,4 +1,5 @@
 let
+  hotCorner.disabled = 1;
   finderView.list = "Nlsv";
   finderSearchScope.currentFolder = "SCcf";
   sidebarIconSize.small = 1;
@@ -12,8 +13,7 @@ in
       tilesize = 47;
       show-recents = false;
       static-only = true;
-      # captured: bottom-right hot corner = Quick Note
-      wvous-br-corner = 14;
+      wvous-br-corner = hotCorner.disabled;
     };
 
     finder = {
