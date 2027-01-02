@@ -1,5 +1,5 @@
 {
-  den.aspects.development.homeManager.programs.delta = {
+  den.aspects.development.provides.delta.homeManager.programs.delta = {
     enable = true;
     enableGitIntegration = true;
     enableJujutsuIntegration = true;

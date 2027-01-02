@@ -42,3 +42,13 @@ fetch.url = "https://thymer.com/assets/downloads/cli/thymercli-$ver-mac-arm64"
 src.webpage = "https://thymer.com/mcp"
 src.regex = "thymercli-([0-9.]+-[0-9]+)-linux-amd64"
 fetch.url = "https://thymer.com/assets/downloads/cli/thymercli-$ver-linux-amd64"
+
+[diffbandit-darwin]
+src.github = "CoreyKaylor/diffbandit"
+src.prefix = "v"
+fetch.url = "https://github.com/CoreyKaylor/diffbandit/releases/download/v$ver/diffbandit-v$ver-aarch64-apple-darwin.tar.gz"
+
+[diffbandit-linux]
+src.github = "CoreyKaylor/diffbandit"
+src.prefix = "v"
+fetch.url = "https://github.com/CoreyKaylor/diffbandit/releases/download/v$ver/diffbandit-v$ver-x86_64-unknown-linux-gnu.tar.gz"

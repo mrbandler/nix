@@ -6,6 +6,22 @@
   dockerTools,
 }:
 {
+  diffbandit-darwin = {
+    pname = "diffbandit-darwin";
+    version = "0.3.0";
+    src = fetchurl {
+      url = "https://github.com/CoreyKaylor/diffbandit/releases/download/v0.3.0/diffbandit-v0.3.0-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-mk23bbikOq3GhMRx5F/g96ShjqhPwxoRVLOWBvL0Wuk=";
+    };
+  };
+  diffbandit-linux = {
+    pname = "diffbandit-linux";
+    version = "0.3.0";
+    src = fetchurl {
+      url = "https://github.com/CoreyKaylor/diffbandit/releases/download/v0.3.0/diffbandit-v0.3.0-x86_64-unknown-linux-gnu.tar.gz";
+      sha256 = "sha256-RV79XeeSurBOiI3KdovlmULmNeQY1TrfA8YsNV11tzg=";
+    };
+  };
   gitunia-darwin = {
     pname = "gitunia-darwin";
     version = "0.29.0";

@@ -1,4 +1,34 @@
 {
+    "diffbandit-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "diffbandit-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-mk23bbikOq3GhMRx5F/g96ShjqhPwxoRVLOWBvL0Wuk=",
+            "type": "url",
+            "url": "https://github.com/CoreyKaylor/diffbandit/releases/download/v0.3.0/diffbandit-v0.3.0-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "0.3.0"
+    },
+    "diffbandit-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "diffbandit-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-RV79XeeSurBOiI3KdovlmULmNeQY1TrfA8YsNV11tzg=",
+            "type": "url",
+            "url": "https://github.com/CoreyKaylor/diffbandit/releases/download/v0.3.0/diffbandit-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+        },
+        "version": "0.3.0"
+    },
     "gitunia-darwin": {
         "cargoLock": null,
         "date": null,
