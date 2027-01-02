@@ -22,7 +22,6 @@
         ++ lib.optionals stdenv.hostPlatform.isLinux [
           trashy
           kmon
-          proton-vpn-cli
         ];
     };
 }
