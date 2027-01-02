@@ -8,10 +8,10 @@ den turns them into `darwinConfigurations` / `nixosConfigurations` automatically
 
 ## Machines
 
-| Host     | System                 | Status                                            |
-| -------- | ---------------------- | ------------------------------------------------- |
-| `hermes` | aarch64-darwin (macOS) | active                                            |
-| `zeus`   | x86_64-linux (NixOS)   | not ported yet, still runs the old Snowfall config |
+| Host     | System                 | Status |
+| -------- | ---------------------- | ------ |
+| `hermes` | aarch64-darwin (macOS) | active |
+| `zeus`   | x86_64-linux (NixOS)   | active |
 
 ## Layout
 
@@ -30,7 +30,8 @@ modules/
 │   ├── checks.nix          #   every host closure exposed as a flake check
 │   └── update-report.nix   #   the update report posted on pull requests (packages.update-report)
 ├── hosts/
-│   └── hermes.nix          # the Mac: host declaration and host aspect
+│   ├── hermes/             # the Mac: host declaration and host aspect
+│   └── zeus/               # the desktop PC: the same, plus hardware and monitor profiles
 ├── users/mrbandler/        # user aspect: home-manager config + per-platform system config
 └── aspects/                # one aspect per concern, folders mirror the old layout
     ├── core/               # on every host: tailscale, comin (opt-in)
