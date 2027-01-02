@@ -1,14 +1,26 @@
 { inputs, ... }:
+let
+  officialCache = {
+    extra-substituters = [ "https://vicinae.cachix.org" ];
+    extra-trusted-public-keys = [
+      "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+    ];
+  };
+in
 {
+  flake-file.nixConfig = officialCache;
+
   flake-file.inputs = {
-    vicinae = {
-      url = "github:vicinaehq/vicinae";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    vicinae.url = "github:vicinaehq/vicinae";
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+  };
+
+  den.aspects.desktop.provides.vicinae.provides.to-hosts = {
+    darwin.nix.settings = officialCache;
+    nixos.nix.settings = officialCache;
   };
 
   den.aspects.desktop.provides.vicinae.homeManager =
@@ -51,14 +63,6 @@
 
       programs.vicinae = {
         enable = true;
-
-        # Upstream pins gcc15Stdenv on Linux, but builds numen with the default
-        # stdenv, which is GCC 16 at our nixpkgs: the GCC 15 libstdc++ lacks
-        # numen's std::format symbols and the link fails. Build both with the
-        # default; drop once upstream stops pinning GCC 15.
-        package = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
-          inputs.vicinae.packages.${system}.default.override { gcc15Stdenv = pkgs.stdenv; }
-        );
 
         systemd = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
