@@ -102,4 +102,12 @@
       sha256 = "sha256-0ng0HMLIY+bsoNdlwkR3zsUvrZ6E4/wSpjF9oz93TzQ=";
     };
   };
+  vvd = {
+    pname = "vvd";
+    version = "0.1.25";
+    src = fetchurl {
+      url = "https://mediacontent.vvd.world/downloads/vvd_0.1.25_aarch64.dmg";
+      sha256 = "sha256-kdoCioXN8h6DwKLSv3/x0UASOO95oMsjwMxf384UXT4=";
+    };
+  };
 }

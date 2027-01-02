@@ -57,3 +57,8 @@ fetch.url = "https://github.com/CoreyKaylor/diffbandit/releases/download/v$ver/d
 src.github = "steenfatt/quest-releases"
 src.prefix = "v"
 fetch.url = "https://github.com/steenfatt/quest-releases/releases/download/v$ver/Quest-$ver-arm64.dmg"
+
+[vvd]
+src.webpage = "https://vvd.world/download"
+src.regex = "vvd_([0-9.]+)_aarch64\\.dmg"
+fetch.url = "https://mediacontent.vvd.world/downloads/vvd_$ver_aarch64.dmg"

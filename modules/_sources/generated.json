@@ -178,5 +178,20 @@
             "url": "https://thymer.com/assets/downloads/cli/thymercli-0.4.0-202605271535-linux-amd64"
         },
         "version": "0.4.0-202605271535"
+    },
+    "vvd": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "vvd",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-kdoCioXN8h6DwKLSv3/x0UASOO95oMsjwMxf384UXT4=",
+            "type": "url",
+            "url": "https://mediacontent.vvd.world/downloads/vvd_0.1.25_aarch64.dmg"
+        },
+        "version": "0.1.25"
     }
 }
