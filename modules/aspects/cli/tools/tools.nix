@@ -7,25 +7,15 @@
         [
           jq
           just
-          jnv
           duf
           dust
           ncdu
           ouch
-          process-compose
-          sd
           tokei
           gitnr
-          pdftk
-          hyperfine
-          watchexec
-          vhs
-          static-web-server
-          hcloud
           viddy
           yq-go
           doggo
-          serpl
           devenv
           ffmpeg-full
         ]
